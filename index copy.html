@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cesium Test TDT</title>
+  <!-- 引入 Cesium CSS -->
+  <link href="/cesium/Widgets/widgets.css" rel="stylesheet">
+  <style>
+    html, body, #cesiumContainer {
+      width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+
+  <!-- 引入 CesiumJS -->
+  <script src="/cesium/Cesium.js"></script>
+  <script>
+    window.CESIUM_BASE_URL = '/cesium';
+
+    const tdtToken = '57962be20a8da51ffd5d652bbc86325a'; // 您的有效 Token
+
+    // 使用 DataServer 路径，并用 {reverseY} 处理 TMS Y轴
+    const tdtImgUrl = `https://t{s}.tianditu.gov.cn/DataServer?T=vec_c&x={x}&y={reverseY}&l={z}&tk=${tdtToken}`;
+    const tdtCvaUrl = `https://t{s}.tianditu.gov.cn/DataServer?T=cva_c&x={x}&y={reverseY}&l={z}&tk=${tdtToken}`;
+
+    const viewer = new Cesium.Viewer('cesiumContainer', {
+      imageryProvider: new Cesium.UrlTemplateImageryProvider({
+        url: tdtImgUrl,
+        subdomains: ['t0', 't1', 't2', 't3', 't4', 't5', 't6', 't7'],
+        tileWidth: 256,
+        tileHeight: 256,
+        maximumLevel: 18,
+        credit: '天地图矢量底图'
+      }),
+      baseLayerPicker: false,
+      animation: false,
+      timeline: false,
+      fullscreenButton: false,
+      geocoder: false,
+      homeButton: false,
+      sceneModePicker: false,
+      navigationHelpButton: false,
+      infoBox: false,
+      selectionIndicator: false,
+      scene3DOnly: false,
+      useBrowserRecommendedResolution: false,
+      requestRenderMode: false,
+      sceneMode: Cesium.SceneMode.SCENE3D
+    });
+
+    // 添加注记层
+    viewer.imageryLayers.addImageryProvider(
+      new Cesium.UrlTemplateImageryProvider({
+        url: tdtCvaUrl,
+        subdomains: ['t0', 't1', 't2', 't3', 't4', 't5', 't6', 't7'],
+        tileWidth: 256,
+        tileHeight: 256,
+        maximumLevel: 18,
+        credit: '天地图标注'
+      })
+    );
+
+    // 飞到杭州
+    viewer.camera.flyTo({
+      destination: Cesium.Cartesian3.fromDegrees(120.16, 30.25, 5000),
+      duration: 3
+    });
+
+    // 调试信息
+    console.log('Test Viewer:', viewer);
+    console.log('Test Imagery Layers:', viewer.imageryLayers._layers);
+  </script>
+</body>
+</html>
+
+
+

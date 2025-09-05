@@ -64,7 +64,7 @@ export async function initCesium(
     viewer.terrainProvider = await createWorldTerrainAsync()
   }
   viewer.imageryLayers.removeAll();
-  // 添加天地图影像图层
+  // 添加高德图影像图层
   if (!options.mapType || options.mapType === 'gaode') {
     viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
       url: 'https://webst0{s}.is.autonavi.com/appmaptile?style=7&x={x}&y={y}&z={z}',
@@ -92,6 +92,15 @@ interface DroneOptions {
   uri: string
   minimumPixelSize?: number
   maximumScale?: number
+}
+
+/**
+ * 获取Cesium屏幕空间事件处理器
+ * @param viewer - Cesium查看器实例，用于获取场景画布
+ * @returns 返回一个新的ScreenSpaceEventHandler实例，用于处理用户交互事件
+ */
+export function getHandleer(viewer: CesiumViewer): Cesium.ScreenSpaceEventHandler { // 定义导出函数，接收CesiumViewer类型的viewer参数
+  return new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
 }
 
 export function addDrone(
