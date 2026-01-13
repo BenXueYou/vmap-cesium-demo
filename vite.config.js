@@ -9,6 +9,6 @@ export default defineConfig({
     include: ['cesium']
   },
   server: {
-    port: 3000
+    port: 3300,
   }
 })

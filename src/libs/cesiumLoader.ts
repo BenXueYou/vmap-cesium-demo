@@ -64,7 +64,7 @@ export async function initCesium(
     viewer.terrainProvider = await createWorldTerrainAsync()
   }
   viewer.imageryLayers.removeAll();
-  // 添加天地图影像图层
+  // 添加高德图层
   if (!options.mapType || options.mapType === 'gaode') {
     viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
       url: 'https://webst0{s}.is.autonavi.com/appmaptile?style=7&x={x}&y={y}&z={z}',
@@ -80,7 +80,7 @@ export async function initCesium(
       destination: Cesium.Cartesian3.fromDegrees(mapCenter.longitude, mapCenter.latitude, mapCenter.height), // 中国中心坐标
       orientation: {
         heading: Cesium.Math.toRadians(mapCenter.heading || 0), // 方向角度
-        pitch: Cesium.Math.toRadians(mapCenter.pitch || -30), // 俯
+        pitch: Cesium.Math.toRadians(mapCenter.pitch || -30), // 俯仰角度
       }
     });
   }
@@ -123,7 +123,7 @@ export function addCone(viewer: CesiumViewer, position: Cartesian3): Entity {
   })
 }
 
-export function animateDrone(entity: Entity, duration: number = 60) {
+export function animateDrone(entity: Entity, duration: number = 6000) {
   const start = Cesium.JulianDate.now()
   const stop = Cesium.JulianDate.addSeconds(start, duration, new Cesium.JulianDate())
   
