@@ -94,6 +94,15 @@ interface DroneOptions {
   maximumScale?: number
 }
 
+/**
+ * 获取Cesium屏幕空间事件处理器
+ * @param viewer - Cesium查看器实例，用于获取场景画布
+ * @returns 返回一个新的ScreenSpaceEventHandler实例，用于处理用户交互事件
+ */
+export function getHandleer(viewer: CesiumViewer): Cesium.ScreenSpaceEventHandler { // 定义导出函数，接收CesiumViewer类型的viewer参数
+  return new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+}
+
 export function addDrone(
   viewer: CesiumViewer,
   position: Cartesian3,
