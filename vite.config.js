@@ -24,6 +24,6 @@ export default defineConfig({
   //   __CESIUM_BASE_URL__: JSON.stringify("/cesium/"),
   // },
   server: {
-    port: 3300， // host: "0.0.0.0",
+    port: 3300 // host: "0.0.0.0",
   }
 });
