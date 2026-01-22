@@ -15,12 +15,19 @@
       <button @click="addPoint">添加点位</button>
       <button @click="startDistanceMeasurement">测距</button>
       <button @click="startAreaMeasurement">测面</button>
+      <button @click="startDraw">绘制多边形</button>
       <button @click="toggle2D3D">{{ is3D ? "切换到2D" : "切换到3D" }}</button>
       <button @click="drawFrustum">绘制视锥体</button>
       <button @click="addOverlay">添加覆盖物</button>
       <button @click="drawVerticalLine">绘制垂直线</button>
       <button @click="setContainerSize('80%', '80vh')">设置容器大小</button>
       <button @click="clearAll">清除所有</button>
+      <button @click="toggleHeatmap">{{ heatmapVisible ? "隐藏热力图" : "显示热力图" }}</button>
+      <button @click="nextHeatmapBatch">切换热力图数据</button>
+      <button @click="toggleHeatmapAutoUpdate">
+        {{ heatmapAutoUpdate ? "关闭热力图自动更新" : "开启热力图自动更新" }}
+      </button>
+      <button @click="resetHeatmapView">热力图视角</button>
     </div>
 
     <!-- 提示信息 -->
@@ -30,11 +37,41 @@
 
 <script setup>
 import { onMounted, ref, onBeforeUnmount } from "vue";
+import * as Cesium from "cesium";
 import { CesiumMapTools } from "./libs/CesiumMapTools";
+import createPolygon from "./components/createPolygon";
+import { useHeatmapHelper } from "./hooks/useHeatmapHelper";
+import { defaultHeatmapData, defaultHeatmapColors } from "./z.const";
 
 const message = ref("");
 const is3D = ref(true);
 let mapTools = null;
+let viewer = null;
+let drawHandler = null;
+const polygonEntities = [];
+
+const viewerRef = ref();
+const heatmapVisible = ref(true);
+const heatmapAutoUpdate = ref(true);
+const heatmapIndex = ref(0);
+const lastHeatmapPoints = ref([]);
+
+const {
+  initHeatmap,
+  updateHeatmapData,
+  setHeatmapVisible,
+  setHeatmapOpacity,
+  setHeatmapGradient,
+  setHeatmapAutoUpdate,
+  stopHeatmapAutoUpdate
+} = useHeatmapHelper(viewerRef);
+
+const destroyDrawHandler = () => {
+  if (drawHandler) {
+    drawHandler.destroy();
+    drawHandler = null;
+  }
+};
 
 // 初始化地图
 onMounted(async () => {
@@ -57,7 +94,10 @@ onMounted(async () => {
     };
 
     mapTools = new CesiumMapTools(config);
-    await mapTools.initialize();
+    viewer = await mapTools.initialize();
+    viewerRef.value = viewer;
+
+    initHeatmapDemo();
     
     message.value = "地图初始化完成";
     setTimeout(() => {
@@ -69,6 +109,90 @@ onMounted(async () => {
     message.value = "地图初始化失败: " + error.message;
   }
 });
+
+const normalizeGradient = (raw) => {
+  const entries = Object.entries(raw || {})
+    .map(([k, v]) => [Number(k), String(v)])
+    .filter(([k]) => Number.isFinite(k));
+  if (entries.length === 0) {
+    return { 0: "#0000ff", 1: "#ff0000" };
+  }
+  const values = entries.map(([k]) => k);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = max - min || 1;
+  const normalized = {};
+  for (const [k, v] of entries) {
+    const t = (k - min) / range;
+    normalized[t] = v;
+  }
+  return normalized;
+};
+
+const toHeatPoints = (rawList) => {
+  return (rawList || [])
+    .map((item) => {
+      const lon = Number(item.lon ?? item.lng);
+      const lat = Number(item.lat);
+      const value = Number(item.height ?? item.value ?? 1);
+      return {
+        lon,
+        lat,
+        value: Number.isFinite(value) ? value : 1
+      };
+    })
+    .filter((p) => Number.isFinite(p.lon) && Number.isFinite(p.lat));
+};
+
+const flyToPoints = (points) => {
+  if (!viewer || !points || points.length === 0) return;
+  let minLon = Infinity;
+  let minLat = Infinity;
+  let maxLon = -Infinity;
+  let maxLat = -Infinity;
+  for (const p of points) {
+    if (p.lon < minLon) minLon = p.lon;
+    if (p.lon > maxLon) maxLon = p.lon;
+    if (p.lat < minLat) minLat = p.lat;
+    if (p.lat > maxLat) maxLat = p.lat;
+  }
+  if (!Number.isFinite(minLon) || !Number.isFinite(minLat)) return;
+  const padding = 0.002;
+  viewer.camera.flyTo({
+    destination: Cesium.Rectangle.fromDegrees(
+      minLon - padding,
+      minLat - padding,
+      maxLon + padding,
+      maxLat + padding
+    )
+  });
+};
+
+const applyHeatmapData = (index) => {
+  const rawList = defaultHeatmapData[index] || [];
+  const points = toHeatPoints(rawList);
+  lastHeatmapPoints.value = points;
+  updateHeatmapData(points);
+  flyToPoints(points);
+};
+
+const initHeatmapDemo = () => {
+  if (!viewerRef.value) return;
+  const gradient = normalizeGradient(defaultHeatmapColors);
+  initHeatmap({
+    width: 512,
+    height: 512,
+    radius: 35,
+    opacity: 0.85,
+    gradient
+  });
+  setHeatmapGradient(gradient);
+  setHeatmapOpacity(0.85);
+  applyHeatmapData(heatmapIndex.value);
+  if (heatmapAutoUpdate.value) {
+    setHeatmapAutoUpdate({ enabled: true, viewPaddingRatio: 0.2 });
+  }
+};
 
 // 基础地图功能
 const zoomIn = () => {
@@ -230,6 +354,7 @@ const drawVerticalLine = () => {
 // 清理功能
 const clearAll = () => {
   if (mapTools) {
+    destroyDrawHandler();
     mapTools.clearAll();
     message.value = "已清除所有绘制内容";
     setTimeout(() => {
@@ -238,8 +363,53 @@ const clearAll = () => {
   }
 };
 
+const toggleHeatmap = () => {
+  heatmapVisible.value = !heatmapVisible.value;
+  setHeatmapVisible(heatmapVisible.value);
+};
+
+const nextHeatmapBatch = () => {
+  if (!defaultHeatmapData || defaultHeatmapData.length === 0) return;
+  heatmapIndex.value = (heatmapIndex.value + 1) % defaultHeatmapData.length;
+  applyHeatmapData(heatmapIndex.value);
+};
+
+const toggleHeatmapAutoUpdate = () => {
+  heatmapAutoUpdate.value = !heatmapAutoUpdate.value;
+  if (heatmapAutoUpdate.value) {
+    setHeatmapAutoUpdate({ enabled: true, viewPaddingRatio: 0.2 });
+  } else {
+    stopHeatmapAutoUpdate();
+  }
+};
+
+const resetHeatmapView = () => {
+  flyToPoints(lastHeatmapPoints.value);
+};
+
+const startDraw = () => {
+  if (!viewer) return;
+  destroyDrawHandler();
+  drawHandler = createPolygon(
+    viewer,
+    polygonEntities,
+    {
+      color: Cesium.Color.BLUE.withAlpha(0.35),
+      outlineColor: Cesium.Color.GREEN
+    },
+    () => {
+      message.value = "多边形绘制完成";
+      setTimeout(() => {
+        message.value = "";
+      }, 2000);
+      drawHandler = null;
+    }
+  );
+};
+
 // 清理资源
 onBeforeUnmount(() => {
+  destroyDrawHandler();
   if (mapTools) {
     mapTools.destroy();
   }
