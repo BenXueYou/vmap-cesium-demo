@@ -31,7 +31,7 @@ watch(
 const cleanup = shallowRef(null)
 
 const runSelectedDemo = () => {
-  const viewer = props.viewer
+  const viewer = unref(props.viewer)
   if (!viewer) return
 
   if (cleanup.value) {
@@ -45,7 +45,7 @@ const runSelectedDemo = () => {
   cleanup.value = demo.run(viewer)
 }
 
-watch([demoKind, selectedDemoKey, () => props.viewer], runSelectedDemo, {
+watch([demoKind, selectedDemoKey, () => unref(props.viewer)], runSelectedDemo, {
   immediate: true,
 })
 
@@ -83,7 +83,7 @@ const handleAddCone = () => {
   props.viewer.zoomTo(props.viewer.entities);
 };
 
-// 天机无人机添加函数
+// 无人机添加函数
 const handleAddDrone = async () => {
   const position = Cesium.Cartesian3.fromDegrees(120.2052342, 30.2489634, 1000) // 经纬度以及高度
   const drone = addDrone(props.viewer, position, drawingMode)
@@ -443,7 +443,7 @@ function drawFrustum() {
 </script>
 
 <template>
-  <div class="toolbar">
+  <div class="c-toolbar">
     <button @click="toggleViewMode">切换2D/3D</button>
     <button @click="handleAddDrone">添加无人机</button>
     <button @click="handleAddCone">添加锥形视图</button>
@@ -470,10 +470,10 @@ function drawFrustum() {
 </template>
 
 <style scoped>
-.toolbar {
+.c-toolbar {
   position: absolute;
   top: 10px;
-  left: 10px;
+  right: 10px;
   z-index: 999;
   background: rgba(42, 42, 42, 0.8);
   padding: 10px;

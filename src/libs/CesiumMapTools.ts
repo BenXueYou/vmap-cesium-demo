@@ -127,10 +127,18 @@ export class CesiumMapTools {
 
   // 初始化地图
   async initialize(): Promise<Viewer> {
-    Cesium.Ion.defaultAccessToken = (import.meta as any).env.VITE_CESIUM_TOKEN;
-    
-    this.viewer = new Cesium.Viewer(this.containerId, {
-      terrain: Cesium.Terrain.fromWorldTerrain(),
+    // 1. 安全设置 Ion Token（允许未配置时正常运行）
+    try {
+      const token = (import.meta as any).env?.VITE_CESIUM_TOKEN;
+      if (token) {
+        Cesium.Ion.defaultAccessToken = token;
+      }
+    } catch (e) {
+      console.warn('读取 VITE_CESIUM_TOKEN 失败，将在无 Token 情况下初始化 Cesium', e);
+    }
+
+    // 2. 构造 Viewer 配置，优先使用外部传入的 viewerOptions
+    const viewerOptions: Cesium.Viewer.ConstructorOptions = {
       animation: false,
       baseLayerPicker: false,
       fullscreenButton: false,
@@ -145,7 +153,20 @@ export class CesiumMapTools {
       navigationInstructionsInitiallyVisible: false,
       scene3DOnly: false,
       ...this.viewerOptions
-    });
+    };
+
+    // 3. 如果有可用 Token，再尝试开启全球地形；失败则降级为椭球地表
+    try {
+      if (Cesium.Ion.defaultAccessToken) {
+        // Cesium 1.134 推荐使用 Terrain.fromWorldTerrain
+        (viewerOptions as any).terrain = Cesium.Terrain.fromWorldTerrain();
+      }
+    } catch (e) {
+      console.warn('创建世界地形失败，将使用默认椭球地表：', e);
+    }
+
+    // 4. 创建 Viewer
+    this.viewer = new Cesium.Viewer(this.containerId, viewerOptions);
 
     this.handler = new Cesium.ScreenSpaceEventHandler(this.viewer.scene.canvas);
 

@@ -29,6 +29,9 @@
       </button>
       <button @click="resetHeatmapView">热力图视角</button>
     </div>
+    <div class="toolbar1" style="left: 0;">
+      <Toolbar :viewer="viewerRef" />
+    </div>
 
     <!-- 提示信息 -->
     <div v-if="message" class="message">{{ message }}</div>
@@ -42,6 +45,7 @@ import { CesiumMapTools } from "./libs/CesiumMapTools";
 import createPolygon from "./components/createPolygon";
 import { useHeatmapHelper } from "./hooks/useHeatmapHelper";
 import { defaultHeatmapData, defaultHeatmapColors } from "./z.const";
+import Toolbar from "./components/Toolbar.vue";
 
 const message = ref("");
 const is3D = ref(true);
@@ -433,6 +437,12 @@ onBeforeUnmount(() => {
   padding: 10px;
   border-radius: 6px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.toolbar1 {
+  position: absolute;
+  top: 50px;
+  right: 10px;
+  z-index: 1000;
 }
 
 button {

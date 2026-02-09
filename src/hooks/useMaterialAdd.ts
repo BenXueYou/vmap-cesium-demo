@@ -19,16 +19,17 @@ export type MaterialDemo = {
   run: (viewer: Viewer) => CleanupFn;
 };
 
-const DEMO_CENTER = { lon: 120.3052342, lat: 29.0248963};
+const DEMO_CENTER = { lon: 120.3052342, lat: 30.0248963};
 
 export function flyHome(viewer: Viewer) {
-//   viewer.camera.flyTo({
-//     destination: Cesium.Cartesian3.fromDegrees(DEMO_CENTER.lon, DEMO_CENTER.lat, 200000),
-//     orientation: {
-//       heading: Cesium.Math.toRadians(0),
-//       pitch: Cesium.Math.toRadians(-45),
-//     },
-//   });
+  viewer.camera.flyTo({
+    destination: Cesium.Cartesian3.fromDegrees(DEMO_CENTER.lon, DEMO_CENTER.lat - 0.6, 100000),
+    orientation: {
+      heading: Cesium.Math.toRadians(0),
+      pitch: Cesium.Math.toRadians(-55),
+    },
+    duration: 0.8,
+  });
 }
 
 export function addRectangleEntity(viewer: Viewer, material: any) {

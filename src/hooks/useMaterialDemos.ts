@@ -1,6 +1,15 @@
 import * as Cesium from "cesium";
 import type { Viewer } from "cesium";
 import { addRectangleEntity, flyHome, addPolylineEntity } from "./useMaterialAdd";
+import {
+  registerCustomMaterials,
+  CustomPulseMaterialProperty,
+  CustomFlowMaterialProperty,
+  CustomVerticalGradientMaterialProperty,
+  CustomRadarMaterialProperty,
+  CustomTrailMaterialProperty,
+  getDefaultTrailImage,
+} from "./customMaterials";
 
 export type CleanupFn = () => void;
 
@@ -208,6 +217,94 @@ export const entityMaterialDemos: MaterialDemo[] = [
         viewer.clock.multiplier = originalClock.multiplier;
         viewer.clock.shouldAnimate = originalClock.shouldAnimate;
       };
+    },
+  },
+  {
+    key: "CustomPulse",
+    label: "Entity / 自定义材质 CustomPulse（扩散光圈，Fabric + MaterialProperty）",
+    run(viewer) {
+      registerCustomMaterials();
+      flyHome(viewer);
+      const rect = addRectangleEntity(
+        viewer,
+        new CustomPulseMaterialProperty({
+          color: Cesium.Color.CYAN.withAlpha(0.9),
+          speed: 0.9,
+          ringWidth: 0.08,
+        }),
+      );
+      return () => viewer.entities.remove(rect);
+    },
+  },
+  {
+    key: "CustomFlowPolyline",
+    label: "Entity / 自定义材质 CustomFlow（流动条带线，Fabric + MaterialProperty）",
+    run(viewer) {
+      registerCustomMaterials();
+      flyHome(viewer);
+      const line = addPolylineEntity(
+        viewer,
+        new CustomFlowMaterialProperty({
+          color: Cesium.Color.GOLD.withAlpha(0.95),
+          speed: 1.6,
+          repeat: 10.0,
+          thickness: 0.22,
+        }),
+      );
+      return () => viewer.entities.remove(line);
+    },
+  },
+  {
+    key: "CustomVerticalGradient",
+    label: "Entity / 自定义材质 CustomVerticalGradient（竖向渐变填充）",
+    run(viewer) {
+      registerCustomMaterials();
+      flyHome(viewer);
+      const rect = addRectangleEntity(
+        viewer,
+        new CustomVerticalGradientMaterialProperty({
+          colorTop: new Cesium.Color(0.2, 0.8, 1.0, 0.95),
+          colorBottom: new Cesium.Color(0.0, 0.0, 0.2, 0.95),
+          alpha: 0.9,
+        }),
+      );
+      return () => viewer.entities.remove(rect);
+    },
+  },
+  {
+    key: "CustomRadar",
+    label: "Entity / 自定义材质 CustomRadar（雷达扫描扇形：旋转扫面）",
+    run(viewer) {
+      registerCustomMaterials();
+      flyHome(viewer);
+      const rect = addRectangleEntity(
+        viewer,
+        new CustomRadarMaterialProperty({
+          color: new Cesium.Color(0.0, 1.0, 0.6, 0.75),
+          speed: 1.2,
+          halfAngle: 0.55,
+          radius: 1.15,
+        }),
+      );
+      return () => viewer.entities.remove(rect);
+    },
+  },
+  {
+    key: "CustomTrail",
+    label: "Entity / 自定义材质 CustomTrail（沿线贴图流动：管线 trail）",
+    run(viewer) {
+      registerCustomMaterials();
+      flyHome(viewer);
+      const line = addPolylineEntity(
+        viewer,
+        new CustomTrailMaterialProperty({
+          image: getDefaultTrailImage(),
+          color: Cesium.Color.CYAN.withAlpha(0.95),
+          speed: 2.0,
+          repeat: 10.0,
+        }),
+      );
+      return () => viewer.entities.remove(line);
     },
   },
 ];
