@@ -6,6 +6,8 @@ import { addDrone, addCone, animateDrone } from '../libs/cesiumLoader'
 import {
   entityMaterialDemos,
   primitiveMaterialDemos,
+  entityCustomMaterialDemos,
+  primitiveCustomMaterialDemos,
 } from '../hooks/materialDemos'
 
 // 定义组件属性，接收viewer对象
@@ -14,9 +16,20 @@ const props = defineProps(['viewer'])
 const demoKind = ref('entity')
 const selectedDemoKey = ref(entityMaterialDemos[0]?.key ?? '')
 
-const demos = computed(() =>
-  demoKind.value === 'entity' ? entityMaterialDemos : primitiveMaterialDemos,
-)
+const demos = computed(() => {
+  switch (demoKind.value) {
+    case 'entity':
+      return entityMaterialDemos;
+    case 'primitive':
+      return primitiveMaterialDemos;
+    case 'customentity':
+      return entityCustomMaterialDemos;
+    case 'customprimitive':
+      return primitiveCustomMaterialDemos;
+    default:
+      return entityMaterialDemos;
+  }
+})
 
 watch(
   demos,
@@ -453,7 +466,9 @@ function drawFrustum() {
         <span class="demo-label">类型</span>
         <select v-model="demoKind" class="demo-select">
           <option value="entity">Entity（MaterialProperty）</option>
+          <option value="customentity">Custom Entity（MaterialProperty）</option>
           <option value="primitive">Primitive（Cesium.Material）</option>
+          <option value="customprimitive">Custom Primitive（Cesium.Material）</option>
         </select>
       </label>
 

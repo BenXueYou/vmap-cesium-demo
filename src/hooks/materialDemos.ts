@@ -10,3 +10,5 @@ export type MaterialDemo = {
 
 export { entityMaterialDemos } from "./useMaterialDemos";
 export { primitiveMaterialDemos } from "./usePrimitiveDemos";
+export { entityCustomMaterialDemos } from "./useCustomMaterialDemos";
+export { primitiveCustomMaterialDemos } from "./useCustomPrimitiveDemos";

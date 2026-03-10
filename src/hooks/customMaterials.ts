@@ -60,7 +60,7 @@ export function registerCustomMaterials(): void {
     }
     cache.addMaterial(type, config);
   };
-
+  // 脉冲
   ensure("CustomPulse", {
     fabric: {
       type: "CustomPulse",
@@ -93,6 +93,7 @@ czm_material czm_getMaterial(czm_materialInput materialInput)
     translucent: true,
   });
 
+  // 流动
   ensure("CustomFlow", {
     fabric: {
       type: "CustomFlow",
@@ -126,7 +127,7 @@ czm_material czm_getMaterial(czm_materialInput materialInput)
     },
     translucent: true,
   });
-
+  // 垂直渐变
   ensure("CustomVerticalGradient", {
     fabric: {
       type: "CustomVerticalGradient",
@@ -150,6 +151,7 @@ czm_material czm_getMaterial(czm_materialInput materialInput)
     translucent: true,
   });
 
+  // 雷达
   ensure("CustomRadar", {
     fabric: {
       type: "CustomRadar",
@@ -221,6 +223,71 @@ czm_material czm_getMaterial(czm_materialInput materialInput)
 
   material.diffuse = tex.rgb * color.rgb;
   material.alpha = tex.a * color.a;
+  return material;
+}
+`,
+    },
+    translucent: true,
+  });
+
+  // 航线（宽带 + 重复箭头，可选滚动）
+  ensure("CustomFlightLine", {
+    fabric: {
+      type: "CustomFlightLine",
+      uniforms: {
+        color: new Cesium.Color(0.0, 1.0, 0.3, 0.85),
+        arrowColor: new Cesium.Color(0.75, 1.0, 0.75, 0.95),
+        time: 0.0,
+        speed: 0.0,
+        repeat: 10.0,
+        arrowLength: 0.55,
+        arrowWidth: 0.18,
+        edgeFade: 0.08,
+        reverse: 0.0,
+        // Distance-based repeat scaling:
+        // effectiveRepeat = repeat * clamp(distanceScale / distanceToCamera, clampMin, clampMax)
+        distanceScale: 100000.0,
+        repeatFactorClamp: new Cesium.Cartesian2(0.05, 6.0),
+      },
+      source: `
+czm_material czm_getMaterial(czm_materialInput materialInput)
+{
+  czm_material material = czm_getDefaultMaterial(materialInput);
+  vec2 st = materialInput.st;
+
+  // Optional reverse: 0.0 (forward), 1.0 (reverse)
+  float s = mix(st.s, 1.0 - st.s, step(0.5, reverse));
+
+  // Distance to camera in eye coordinates (meters). This is available in Fabric materials.
+  // Use it to dynamically scale repeat so the pattern doesn't visually stretch when zooming.
+  float dist = length(materialInput.positionToEyeEC);
+  float repeatFactor = clamp(distanceScale / max(dist, 1.0), repeatFactorClamp.x, repeatFactorClamp.y);
+  float effectiveRepeat = max(1e-6, repeat * repeatFactor);
+
+  // Along-line coordinate (0..1) -> repeat cells (scaled by distance)
+  float u = s * effectiveRepeat;
+  float x = fract(u - time * speed);
+
+  // Across-line coordinate: center=0, edges=1
+  float y = abs(st.t - 0.5) * 2.0;
+  float edgeMask = 1.0 - smoothstep(1.0 - edgeFade, 1.0, y);
+
+  // Arrow triangle in each cell, pointing forward (+s)
+  float y0 = abs(st.t - 0.5); // 0..0.5
+  float startX = 1.0 - arrowLength;
+  float t = (x - startX) / max(arrowLength, 0.0001); // 0..1 within arrow
+  float inRange = step(0.0, t) * step(t, 1.0);
+  float halfW = arrowWidth * (1.0 - t);
+  float arrowEdge = 0.01;
+  float arrowMask = inRange * (1.0 - smoothstep(halfW, halfW + arrowEdge, y0)) * edgeMask;
+
+  vec3 rgb = mix(color.rgb, arrowColor.rgb, arrowMask);
+  float aBase = color.a * edgeMask;
+  float aArrow = arrowColor.a * arrowMask;
+  float alpha = max(aBase, aArrow);
+
+  material.diffuse = rgb;
+  material.alpha = alpha;
   return material;
 }
 `,
@@ -404,6 +471,64 @@ export class CustomTrailMaterialProperty extends BaseCustomMaterialProperty {
   }
 }
 
+export class CustomFlightLineMaterialProperty extends BaseCustomMaterialProperty {
+  private readonly color: Cesium.Color;
+  private readonly arrowColor: Cesium.Color;
+  private readonly speed: number;
+  private readonly repeat: number;
+  private readonly arrowLength: number;
+  private readonly arrowWidth: number;
+  private readonly edgeFade: number;
+  private readonly reverse: number;
+  private readonly distanceScale: number;
+  private readonly repeatFactorClamp: Cesium.Cartesian2;
+
+  constructor(options?: {
+    color?: Cesium.Color;
+    arrowColor?: Cesium.Color;
+    speed?: number;
+    repeat?: number;
+    arrowLength?: number;
+    arrowWidth?: number;
+    edgeFade?: number;
+    reverse?: boolean;
+    distanceScale?: number;
+    repeatFactorClamp?: Cesium.Cartesian2;
+  }) {
+    super();
+    this.color = options?.color ?? new Cesium.Color(0.0, 1.0, 0.3, 0.85);
+    this.arrowColor = options?.arrowColor ?? new Cesium.Color(0.75, 1.0, 0.75, 0.95);
+    this.speed = options?.speed ?? 0.0;
+    this.repeat = options?.repeat ?? 10.0;
+    this.arrowLength = options?.arrowLength ?? 0.55;
+    this.arrowWidth = options?.arrowWidth ?? 0.18;
+    this.edgeFade = options?.edgeFade ?? 0.08;
+    this.reverse = options?.reverse ? 1.0 : 0.0;
+    this.distanceScale = options?.distanceScale ?? 100000.0;
+    this.repeatFactorClamp = options?.repeatFactorClamp ?? new Cesium.Cartesian2(0.05, 6.0);
+  }
+
+  getType(): string {
+    return "CustomFlightLine";
+  }
+
+  getValue(time: Cesium.JulianDate, result?: MaterialValue): MaterialValue {
+    const out = result ?? {};
+    out.color = this.color;
+    out.arrowColor = this.arrowColor;
+    out.speed = this.speed;
+    out.repeat = this.repeat;
+    out.arrowLength = this.arrowLength;
+    out.arrowWidth = this.arrowWidth;
+    out.edgeFade = this.edgeFade;
+    out.reverse = this.reverse;
+    out.distanceScale = this.distanceScale;
+    out.repeatFactorClamp = this.repeatFactorClamp;
+    out.time = Cesium.JulianDate.secondsDifference(time, this.startTime);
+    return out;
+  }
+}
+
 export function createCustomPulseMaterial(options?: {
   color?: Cesium.Color;
   speed?: number;
@@ -475,6 +600,34 @@ export function createCustomTrailMaterial(options?: {
   material.uniforms.color = options?.color ?? Cesium.Color.CYAN.withAlpha(0.9);
   material.uniforms.speed = options?.speed ?? 1.5;
   material.uniforms.repeat = options?.repeat ?? 6.0;
+  material.uniforms.time = 0.0;
+  return material;
+}
+
+export function createCustomFlightLineMaterial(options?: {
+  color?: Cesium.Color;
+  arrowColor?: Cesium.Color;
+  speed?: number;
+  repeat?: number;
+  arrowLength?: number;
+  arrowWidth?: number;
+  edgeFade?: number;
+  reverse?: boolean;
+  distanceScale?: number;
+  repeatFactorClamp?: Cesium.Cartesian2;
+}): Cesium.Material {
+  registerCustomMaterials();
+  const material = Cesium.Material.fromType("CustomFlightLine");
+  material.uniforms.color = options?.color ?? new Cesium.Color(0.0, 1.0, 0.3, 0.85);
+  material.uniforms.arrowColor = options?.arrowColor ?? new Cesium.Color(0.75, 1.0, 0.75, 0.95);
+  material.uniforms.speed = options?.speed ?? 0.0;
+  material.uniforms.repeat = options?.repeat ?? 10.0;
+  material.uniforms.arrowLength = options?.arrowLength ?? 0.55;
+  material.uniforms.arrowWidth = options?.arrowWidth ?? 0.18;
+  material.uniforms.edgeFade = options?.edgeFade ?? 0.08;
+  material.uniforms.reverse = options?.reverse ? 1.0 : 0.0;
+  material.uniforms.distanceScale = options?.distanceScale ?? 100000.0;
+  material.uniforms.repeatFactorClamp = options?.repeatFactorClamp ?? new Cesium.Cartesian2(0.05, 6.0);
   material.uniforms.time = 0.0;
   return material;
 }
