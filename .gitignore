@@ -6,7 +6,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-
+src/assets/tiles/*
+src/assets/map/*
+src/assets/yangjiang/*
 node_modules
 dist
 dist-ssr
