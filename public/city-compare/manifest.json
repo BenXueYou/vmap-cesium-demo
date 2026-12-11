@@ -1,0 +1,21 @@
+{
+  "version": "harbor-street-1",
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "streetBounds": [
+    -18,
+    -12.2,
+    -0.2,
+    18,
+    12.2,
+    10
+  ],
+  "glbAxes": [
+    "east",
+    "up",
+    "-north"
+  ]
+}

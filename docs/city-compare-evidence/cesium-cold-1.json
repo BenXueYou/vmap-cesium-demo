@@ -1,0 +1,265 @@
+{
+  "assetVersion": "harbor-street-1",
+  "engine": "cesium",
+  "example": "tour",
+  "unbatched": false,
+  "delay": false,
+  "reflection": false,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+  "viewport": [
+    1280,
+    900
+  ],
+  "drawingBuffer": [
+    983,
+    585
+  ],
+  "firstVisibleMs": 323,
+  "view": "城区鸟瞰",
+  "pose": {
+    "label": "回到鸟瞰",
+    "seconds": 25,
+    "position": [
+      -24,
+      -110,
+      83
+    ],
+    "heading": 372,
+    "pitch": -36
+  },
+  "firstDetailVisibleMs": 2835,
+  "fixedViewFrames": {
+    "frames": 0,
+    "p95Ms": null,
+    "p99Ms": null,
+    "over100Ms": 0,
+    "emptyFrames": 0,
+    "medianDrawCalls": null
+  },
+  "visibleContent": [
+    "district.glb",
+    "coarse.glb",
+    "west.glb",
+    "east.glb"
+  ],
+  "transitions": [
+    {
+      "ms": 11,
+      "segment": 0,
+      "visible": [
+        "coarse.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 2361,
+      "segment": 0,
+      "visible": [
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 4011,
+      "segment": 1,
+      "visible": [
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 7127,
+      "segment": 1,
+      "visible": [
+        "district.glb",
+        "east.glb"
+      ]
+    },
+    {
+      "ms": 8044,
+      "segment": 2,
+      "visible": [
+        "district.glb",
+        "east.glb"
+      ]
+    },
+    {
+      "ms": 11844,
+      "segment": 2,
+      "visible": [
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 12011,
+      "segment": 3,
+      "visible": [
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 12160,
+      "segment": 3,
+      "visible": [
+        "district.glb",
+        "east.glb"
+      ]
+    },
+    {
+      "ms": 12444,
+      "segment": 3,
+      "visible": [
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 14494,
+      "segment": 3,
+      "visible": [
+        "coarse.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 16010,
+      "segment": 4,
+      "visible": [
+        "coarse.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 18810,
+      "segment": 4,
+      "visible": [
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 21010,
+      "segment": 5,
+      "visible": [
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 22760,
+      "segment": 5,
+      "visible": [
+        "coarse.glb",
+        "district.glb"
+      ]
+    }
+  ],
+  "drawCalls": 18,
+  "memory": {
+    "bytes": 7937792,
+    "scope": "Cesium 瓦片几何、纹理和批表估算",
+    "routePeakBytes": 7937792
+  },
+  "failures": [],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:4176/city-compare/tour.json",
+      "ms": 3,
+      "transferBytes": 723,
+      "decodedBytes": 2470,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb",
+      "ms": 6,
+      "transferBytes": 542636,
+      "decodedBytes": 542336,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb",
+      "ms": 5,
+      "transferBytes": 384248,
+      "decodedBytes": 383948,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb",
+      "ms": 17,
+      "transferBytes": 450660,
+      "decodedBytes": 450360,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb",
+      "ms": 17,
+      "transferBytes": 444460,
+      "decodedBytes": 444160,
+      "duringRoute": true
+    }
+  ],
+  "transferBytes": 1822727,
+  "segments": [
+    {
+      "name": "下探至入口",
+      "frames": 158,
+      "p95Ms": 33.4,
+      "p99Ms": 33.5,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 18
+    },
+    {
+      "name": "沿街跨界",
+      "frames": 74,
+      "p95Ms": 116.7,
+      "p99Ms": 133.4,
+      "over100Ms": 4,
+      "emptyFrames": 0,
+      "medianDrawCalls": 26
+    },
+    {
+      "name": "掉头 180°",
+      "frames": 120,
+      "p95Ms": 66.7,
+      "p99Ms": 116.6,
+      "over100Ms": 2,
+      "emptyFrames": 0,
+      "medianDrawCalls": 17
+    },
+    {
+      "name": "拉远至鸟瞰",
+      "frames": 211,
+      "p95Ms": 33.4,
+      "p99Ms": 33.4,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 9
+    },
+    {
+      "name": "返场",
+      "frames": 191,
+      "p95Ms": 33.4,
+      "p99Ms": 49.9,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 18
+    },
+    {
+      "name": "回到鸟瞰",
+      "frames": 124,
+      "p95Ms": 66.6,
+      "p99Ms": 116.6,
+      "over100Ms": 2,
+      "emptyFrames": 0,
+      "medianDrawCalls": 18
+    }
+  ]
+}

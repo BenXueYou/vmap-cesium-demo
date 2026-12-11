@@ -10,11 +10,13 @@
   },
   "dependencies": {
     "cesium": "1.134.1",
+    "three": "0.170.0",
     "vue": "^3.5.18"
   },
   "devDependencies": {
     "@cesium/engine": "^19.0.0",
     "@types/cesium": "^1.70.4",
+    "@types/three": "0.170.0",
     "@vitejs/plugin-vue": "^6.0.1",
     "vite": "^7.1.2",
     "vite-plugin-cesium": "^1.2.23",

@@ -1,0 +1,63 @@
+{
+  "assetVersion": "harbor-street-1",
+  "engine": "three",
+  "example": "tour",
+  "unbatched": false,
+  "delay": false,
+  "reflection": false,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+  "viewport": [
+    1280,
+    900
+  ],
+  "drawingBuffer": [
+    983,
+    585
+  ],
+  "firstVisibleMs": 73,
+  "view": "城区鸟瞰",
+  "pose": {
+    "position": [
+      -23.57028811741783,
+      -107.97836453880335,
+      83
+    ],
+    "heading": 12,
+    "pitch": -36
+  },
+  "firstDetailVisibleMs": null,
+  "fixedViewFrames": {
+    "frames": 0,
+    "p95Ms": null,
+    "p99Ms": null,
+    "over100Ms": 0,
+    "emptyFrames": 0,
+    "medianDrawCalls": null
+  },
+  "visibleContent": [
+    "coarse.glb",
+    "district.glb"
+  ],
+  "transitions": [],
+  "drawCalls": 13,
+  "memory": null,
+  "failures": [],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb",
+      "ms": 4,
+      "transferBytes": 384248,
+      "decodedBytes": 383948,
+      "duringRoute": null
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb",
+      "ms": 5,
+      "transferBytes": 542636,
+      "decodedBytes": 542336,
+      "duringRoute": null
+    }
+  ],
+  "transferBytes": 926884,
+  "segments": []
+}

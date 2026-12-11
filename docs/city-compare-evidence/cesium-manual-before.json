@@ -1,0 +1,76 @@
+{
+  "assetVersion": "harbor-street-1",
+  "engine": "cesium",
+  "example": "tour",
+  "unbatched": false,
+  "delay": false,
+  "reflection": false,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+  "viewport": [
+    1280,
+    900
+  ],
+  "drawingBuffer": [
+    983,
+    585
+  ],
+  "firstVisibleMs": 561,
+  "view": "城区鸟瞰",
+  "pose": {
+    "label": "城区鸟瞰",
+    "seconds": 0,
+    "position": [
+      -24,
+      -110,
+      83
+    ],
+    "heading": 12,
+    "pitch": -36
+  },
+  "firstDetailVisibleMs": null,
+  "fixedViewFrames": {
+    "frames": 0,
+    "p95Ms": null,
+    "p99Ms": null,
+    "over100Ms": 0,
+    "emptyFrames": 0,
+    "medianDrawCalls": null
+  },
+  "visibleContent": [
+    "district.glb",
+    "coarse.glb"
+  ],
+  "transitions": [],
+  "drawCalls": 18,
+  "memory": {
+    "bytes": 3593920,
+    "scope": "Cesium 瓦片几何、纹理和批表估算",
+    "routePeakBytes": null
+  },
+  "failures": [],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:4176/city-compare/tour.json",
+      "ms": 19,
+      "transferBytes": 723,
+      "decodedBytes": 2470,
+      "duringRoute": null
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb",
+      "ms": 20,
+      "transferBytes": 542636,
+      "decodedBytes": 542336,
+      "duringRoute": null
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb",
+      "ms": 54,
+      "transferBytes": 384248,
+      "decodedBytes": 383948,
+      "duringRoute": null
+    }
+  ],
+  "transferBytes": 927607,
+  "segments": []
+}

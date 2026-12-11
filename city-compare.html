@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>港湾街 · 城市渲染对照</title>
+  </head>
+  <body>
+    <main class="city-study">
+      <header class="masthead">
+        <div>
+          <p class="series">城市渲染对照</p>
+          <h1>港湾街</h1>
+        </div>
+        <fieldset class="engine-selector">
+          <legend>渲染引擎</legend>
+          <label><input type="radio" name="engine" value="cesium" checked /> Cesium</label>
+          <label><input type="radio" name="engine" value="three" /> Three.js</label>
+        </fieldset>
+      </header>
+      <div class="study-layout">
+        <aside class="study-panel" aria-label="场景设置">
+          <nav class="scene-nav" aria-label="对照场景">
+            <button type="button" data-example="material" aria-pressed="true">街角材质</button>
+            <button type="button" data-example="model" aria-pressed="false">双街段模型</button>
+            <button type="button" data-example="tour" aria-pressed="false">城市漫游</button>
+          </nav>
+          <div class="study-controls">
+            <p id="description">观察砖墙、混凝土、玻璃和金属店招。</p>
+            <label class="view-label" for="view">观察机位</label>
+            <select id="view"></select>
+            <div id="material-controls">
+              <label class="option"><input type="checkbox" id="reflection" /> 水洼反射</label>
+              <p id="reflection-note">平面反射可在 Three.js 中开启。</p>
+            </div>
+            <div id="model-controls" hidden>
+              <label class="option"><input type="checkbox" id="unbatched" /> 逐个绘制重复构件</label>
+            </div>
+            <div id="tour-controls" hidden>
+              <label class="option"><input type="checkbox" id="delay" /> 精模延迟 3 秒</label>
+              <button id="play" type="button" class="primary">回放路线</button>
+              <button id="manual" type="button" aria-pressed="false">自由漫游</button>
+              <p id="manual-help" hidden>拖动画面或按 I、J、K、L 转向。方向键移动，Page Up / Page Down 调节高度。</p>
+            </div>
+            <button id="retry" type="button" class="primary" hidden>重新加载场景</button>
+          </div>
+        </aside>
+        <section class="study-stage" aria-label="城市渲染画面">
+          <div
+            id="viewport"
+            role="region"
+            tabindex="0"
+            aria-label="城市画布"
+            aria-describedby="manual-help"
+          ></div>
+          <div class="stage-caption">
+            <output id="status" role="status">正在加载街角材质…</output>
+            <div class="stage-actions">
+              <button id="capture" type="button" disabled>保存截图</button>
+              <button id="export" type="button" disabled>下载采样数据</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <details id="summary" hidden>
+        <summary>查看路线采样</summary>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">路线段</th><th scope="col">P95（ms）</th><th scope="col">P99（ms）</th><th scope="col">超过 100 ms</th><th scope="col">无内容帧</th></tr></thead>
+            <tbody id="segments"></tbody>
+          </table>
+        </div>
+      </details>
+    </main>
+    <script type="module" src="/src/city-compare/main.ts"></script>
+  </body>
+</html>
