@@ -1,0 +1,3042 @@
+{
+  "assetVersion": "harbor-city-4",
+  "tourRoute": "全城巡游",
+  "engine": "cesium",
+  "example": "tour",
+  "unbatched": false,
+  "delay": false,
+  "lighting": "dusk",
+  "reflection": false,
+  "enhanced": false,
+  "pressure": false,
+  "groundMode": "map",
+  "activeEngine": "cesium",
+  "adaptiveResolution": false,
+  "scaleChanges": [],
+  "peakTileBytes": {
+    "cesium": 39210400,
+    "three": 0,
+    "overlap": 0
+  },
+  "handoffs": [],
+  "longFrames": [],
+  "interactionToDrawMs": [],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1280,
+    900
+  ],
+  "drawingBuffer": [
+    1920,
+    1080
+  ],
+  "firstVisibleMs": 1117,
+  "view": "滨海天际线",
+  "pose": {
+    "label": "滨海天际线",
+    "seconds": 77,
+    "position": [
+      -203,
+      -453,
+      142
+    ],
+    "heading": -327,
+    "pitch": -16
+  },
+  "firstDetailVisibleMs": null,
+  "fixedViewFrames": {
+    "frames": 0,
+    "averageFps": null,
+    "p95Ms": null,
+    "p99Ms": null,
+    "over100Ms": 0,
+    "emptyFrames": 0,
+    "medianDrawCalls": null
+  },
+  "visibleContent": [
+    "city-coast.glb",
+    "city-1-skyline.glb",
+    "city-2-skyline.glb",
+    "city-6-skyline.glb",
+    "city-5-skyline.glb",
+    "city-7-skyline.glb",
+    "city-3-skyline.glb",
+    "city-8-skyline.glb",
+    "city-11-skyline.glb",
+    "city-10-skyline.glb",
+    "city-12-skyline.glb",
+    "city-4-skyline.glb",
+    "city-13-skyline.glb",
+    "city-9-skyline.glb",
+    "city-16-skyline.glb",
+    "city-15-skyline.glb",
+    "city-17-skyline.glb",
+    "city-14-skyline.glb",
+    "city-18-skyline.glb",
+    "city-19-skyline.glb",
+    "coarse.glb",
+    "city-0-skyline.glb",
+    "city-1-street.glb",
+    "city-6-street.glb",
+    "city-7-street.glb",
+    "city-5-street.glb",
+    "city-11-street.glb",
+    "city-10-street.glb",
+    "city-12-street.glb",
+    "city-8-street.glb",
+    "city-13-street.glb",
+    "city-2-street.glb"
+  ],
+  "transitions": [
+    {
+      "ms": 7,
+      "segment": 0,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 307,
+      "segment": 0,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 3594,
+      "segment": 0,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 5012,
+      "segment": 1,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 8015,
+      "segment": 2,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 9666,
+      "segment": 2,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 9683,
+      "segment": 2,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-street.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 10134,
+      "segment": 2,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-street.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 12953,
+      "segment": 2,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-street.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 13003,
+      "segment": 3,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-street.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 13203,
+      "segment": 3,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-street.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 15172,
+      "segment": 3,
+      "visible": [
+        "city-1-street.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 16306,
+      "segment": 3,
+      "visible": [
+        "city-1-street.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 16990,
+      "segment": 3,
+      "visible": [
+        "city-1-street.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 17141,
+      "segment": 3,
+      "visible": [
+        "city-1-street.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 17541,
+      "segment": 3,
+      "visible": [
+        "city-1-street.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 18075,
+      "segment": 3,
+      "visible": [
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 18292,
+      "segment": 3,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 18742,
+      "segment": 3,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 18859,
+      "segment": 3,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-6-street.glb",
+        "city-7-street.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 19009,
+      "segment": 4,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-6-street.glb",
+        "city-7-street.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 19443,
+      "segment": 4,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 19960,
+      "segment": 4,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 21061,
+      "segment": 4,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 21445,
+      "segment": 4,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 22012,
+      "segment": 5,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 23297,
+      "segment": 5,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 24431,
+      "segment": 5,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 24498,
+      "segment": 5,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 25182,
+      "segment": 5,
+      "visible": [
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 25582,
+      "segment": 5,
+      "visible": [
+        "city-10-skyline.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 25649,
+      "segment": 5,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 25949,
+      "segment": 5,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 26617,
+      "segment": 5,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 27017,
+      "segment": 5,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 27200,
+      "segment": 5,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 27234,
+      "segment": 5,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 27734,
+      "segment": 5,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 28001,
+      "segment": 6,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 28418,
+      "segment": 6,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 29486,
+      "segment": 6,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 30120,
+      "segment": 6,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 30187,
+      "segment": 6,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 31288,
+      "segment": 6,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 32422,
+      "segment": 6,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 32439,
+      "segment": 6,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 32489,
+      "segment": 6,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 33006,
+      "segment": 7,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 33340,
+      "segment": 7,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 33440,
+      "segment": 7,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 33473,
+      "segment": 7,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 33974,
+      "segment": 7,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 35409,
+      "segment": 7,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 35559,
+      "segment": 7,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 35976,
+      "segment": 7,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 37044,
+      "segment": 7,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 38011,
+      "segment": 8,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-street.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 38612,
+      "segment": 8,
+      "visible": [
+        "city-10-street.glb",
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 38712,
+      "segment": 8,
+      "visible": [
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 39062,
+      "segment": 8,
+      "visible": [
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 39446,
+      "segment": 8,
+      "visible": [
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 41531,
+      "segment": 8,
+      "visible": [
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 42315,
+      "segment": 8,
+      "visible": [
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-street.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 42349,
+      "segment": 8,
+      "visible": [
+        "city-11-street.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-street.glb",
+        "city-7-street.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 42415,
+      "segment": 8,
+      "visible": [
+        "city-11-street.glb",
+        "city-12-street.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-street.glb",
+        "city-7-street.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 43967,
+      "segment": 8,
+      "visible": [
+        "city-11-street.glb",
+        "city-12-street.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-4-skyline.glb",
+        "city-7-street.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 44484,
+      "segment": 8,
+      "visible": [
+        "city-11-street.glb",
+        "city-12-street.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-7-street.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 45051,
+      "segment": 8,
+      "visible": [
+        "city-12-street.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-7-street.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 46002,
+      "segment": 9,
+      "visible": [
+        "city-12-street.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-7-street.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 47387,
+      "segment": 9,
+      "visible": [
+        "city-12-street.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-7-street.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 49272,
+      "segment": 9,
+      "visible": [
+        "city-12-street.glb",
+        "city-13-street.glb",
+        "city-14-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-7-street.glb",
+        "city-8-street.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 51341,
+      "segment": 9,
+      "visible": [
+        "city-12-street.glb",
+        "city-13-street.glb",
+        "city-14-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 52008,
+      "segment": 10,
+      "visible": [
+        "city-12-street.glb",
+        "city-13-street.glb",
+        "city-14-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 53443,
+      "segment": 10,
+      "visible": [
+        "city-13-street.glb",
+        "city-14-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 57280,
+      "segment": 10,
+      "visible": [
+        "city-13-street.glb",
+        "city-14-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 58014,
+      "segment": 11,
+      "visible": [
+        "city-13-street.glb",
+        "city-14-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 59282,
+      "segment": 11,
+      "visible": [
+        "city-13-street.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 59949,
+      "segment": 11,
+      "visible": [
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 60500,
+      "segment": 11,
+      "visible": [
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 61000,
+      "segment": 12,
+      "visible": [
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 61351,
+      "segment": 12,
+      "visible": [
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 61434,
+      "segment": 12,
+      "visible": [
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 61718,
+      "segment": 12,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 62218,
+      "segment": 12,
+      "visible": [
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 62519,
+      "segment": 12,
+      "visible": [
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 63786,
+      "segment": 12,
+      "visible": [
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 63937,
+      "segment": 12,
+      "visible": [
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 63970,
+      "segment": 12,
+      "visible": [
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 65004,
+      "segment": 12,
+      "visible": [
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 65071,
+      "segment": 12,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 65338,
+      "segment": 12,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 65421,
+      "segment": 12,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 66105,
+      "segment": 12,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-2-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 67307,
+      "segment": 12,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-street.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-2-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-street.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 67457,
+      "segment": 12,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-2-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 67657,
+      "segment": 12,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 67957,
+      "segment": 12,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-15-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 68007,
+      "segment": 13,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-15-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 68124,
+      "segment": 13,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 68574,
+      "segment": 13,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 68691,
+      "segment": 13,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 68725,
+      "segment": 13,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-12-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 68791,
+      "segment": 13,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 69475,
+      "segment": 13,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 69509,
+      "segment": 13,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 70043,
+      "segment": 13,
+      "visible": [
+        "city-0-skyline.glb",
+        "city-1-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 70293,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 70476,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-7-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 70727,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 71194,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 71377,
+      "segment": 13,
+      "visible": [
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 73513,
+      "segment": 13,
+      "visible": [
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 73796,
+      "segment": 13,
+      "visible": [
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 74063,
+      "segment": 13,
+      "visible": [
+        "city-2-street.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 74330,
+      "segment": 13,
+      "visible": [
+        "city-14-skyline.glb",
+        "city-2-street.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 74347,
+      "segment": 13,
+      "visible": [
+        "city-14-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 74547,
+      "segment": 13,
+      "visible": [
+        "city-14-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 74781,
+      "segment": 13,
+      "visible": [
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 74831,
+      "segment": 13,
+      "visible": [
+        "city-1-street.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 74847,
+      "segment": 13,
+      "visible": [
+        "city-1-street.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 74931,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 75264,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 75415,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb"
+      ]
+    },
+    {
+      "ms": 75715,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 75782,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 75848,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 76199,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 76366,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 76916,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 76933,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 76966,
+      "segment": 13,
+      "visible": [
+        "city-1-skyline.glb",
+        "city-10-skyline.glb",
+        "city-11-skyline.glb",
+        "city-12-skyline.glb",
+        "city-13-skyline.glb",
+        "city-14-skyline.glb",
+        "city-15-skyline.glb",
+        "city-16-skyline.glb",
+        "city-17-skyline.glb",
+        "city-18-skyline.glb",
+        "city-19-skyline.glb",
+        "city-2-skyline.glb",
+        "city-3-skyline.glb",
+        "city-4-skyline.glb",
+        "city-5-skyline.glb",
+        "city-6-skyline.glb",
+        "city-7-skyline.glb",
+        "city-8-skyline.glb",
+        "city-9-skyline.glb",
+        "city-coast.glb",
+        "coarse.glb"
+      ]
+    }
+  ],
+  "drawCalls": 34,
+  "memory": {
+    "bytes": 39210400,
+    "scope": "Cesium 瓦片几何、纹理和批表估算",
+    "routePeakBytes": 39210400
+  },
+  "failures": [],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city.json",
+      "ms": 2,
+      "transferBytes": 1270,
+      "decodedBytes": 25860,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-coast.glb",
+      "ms": 15,
+      "transferBytes": 634588,
+      "decodedBytes": 634288,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-1-skyline.glb",
+      "ms": 10,
+      "transferBytes": 368312,
+      "decodedBytes": 368012,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-2-skyline.glb",
+      "ms": 12,
+      "transferBytes": 393788,
+      "decodedBytes": 393488,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-7-skyline.glb",
+      "ms": 12,
+      "transferBytes": 390356,
+      "decodedBytes": 390056,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-8-skyline.glb",
+      "ms": 13,
+      "transferBytes": 401956,
+      "decodedBytes": 401656,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-13-skyline.glb",
+      "ms": 14,
+      "transferBytes": 463340,
+      "decodedBytes": 463040,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-12-skyline.glb",
+      "ms": 29,
+      "transferBytes": 428568,
+      "decodedBytes": 428268,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-18-skyline.glb",
+      "ms": 20,
+      "transferBytes": 374452,
+      "decodedBytes": 374152,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-19-skyline.glb",
+      "ms": 20,
+      "transferBytes": 376796,
+      "decodedBytes": 376496,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-14-skyline.glb",
+      "ms": 21,
+      "transferBytes": 384028,
+      "decodedBytes": 383728,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb",
+      "ms": 22,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-6-skyline.glb",
+      "ms": 22,
+      "transferBytes": 401844,
+      "decodedBytes": 401544,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-17-skyline.glb",
+      "ms": 29,
+      "transferBytes": 379756,
+      "decodedBytes": 379456,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-3-skyline.glb",
+      "ms": 30,
+      "transferBytes": 369044,
+      "decodedBytes": 368744,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-9-skyline.glb",
+      "ms": 31,
+      "transferBytes": 400180,
+      "decodedBytes": 399880,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-11-skyline.glb",
+      "ms": 31,
+      "transferBytes": 386504,
+      "decodedBytes": 386204,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-16-skyline.glb",
+      "ms": 31,
+      "transferBytes": 377852,
+      "decodedBytes": 377552,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-4-skyline.glb",
+      "ms": 24,
+      "transferBytes": 368836,
+      "decodedBytes": 368536,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-15-skyline.glb",
+      "ms": 6,
+      "transferBytes": 380996,
+      "decodedBytes": 380696,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-10-skyline.glb",
+      "ms": 6,
+      "transferBytes": 403072,
+      "decodedBytes": 402772,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-5-skyline.glb",
+      "ms": 6,
+      "transferBytes": 380016,
+      "decodedBytes": 379716,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-facades-512.png",
+      "ms": 3,
+      "transferBytes": 174785,
+      "decodedBytes": 174485,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-windows-512.png",
+      "ms": 3,
+      "transferBytes": 24799,
+      "decodedBytes": 24499,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-0-skyline.glb",
+      "ms": 4,
+      "transferBytes": 370488,
+      "decodedBytes": 370188,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-1-street.glb",
+      "ms": 22,
+      "transferBytes": 1800844,
+      "decodedBytes": 1800544,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-facades-1024.png",
+      "ms": 4,
+      "transferBytes": 291523,
+      "decodedBytes": 291223,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-windows-1024.png",
+      "ms": 3,
+      "transferBytes": 42456,
+      "decodedBytes": 42156,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-6-street.glb",
+      "ms": 6,
+      "transferBytes": 1617532,
+      "decodedBytes": 1617232,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-7-street.glb",
+      "ms": 5,
+      "transferBytes": 1787052,
+      "decodedBytes": 1786752,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-5-street.glb",
+      "ms": 6,
+      "transferBytes": 1842740,
+      "decodedBytes": 1842440,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-11-street.glb",
+      "ms": 14,
+      "transferBytes": 1893564,
+      "decodedBytes": 1893264,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-10-street.glb",
+      "ms": 6,
+      "transferBytes": 1605428,
+      "decodedBytes": 1605128,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-12-street.glb",
+      "ms": 7,
+      "transferBytes": 1917408,
+      "decodedBytes": 1917108,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-8-street.glb",
+      "ms": 10,
+      "transferBytes": 1883044,
+      "decodedBytes": 1882744,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-13-street.glb",
+      "ms": 9,
+      "transferBytes": 1746484,
+      "decodedBytes": 1746184,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-2-street.glb",
+      "ms": 22,
+      "transferBytes": 1607708,
+      "decodedBytes": 1607408,
+      "duringRoute": true
+    }
+  ],
+  "transferBytes": 27100509,
+  "segments": [
+    {
+      "name": "滨海长廊",
+      "frames": 299,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 35
+    },
+    {
+      "name": "南岸 · 游艇码头",
+      "frames": 180,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 34
+    },
+    {
+      "name": "越过南岸",
+      "frames": 299,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 32
+    },
+    {
+      "name": "公园上空",
+      "frames": 360,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 31
+    },
+    {
+      "name": "中央公园",
+      "frames": 180,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 24
+    },
+    {
+      "name": "西街上空",
+      "frames": 359,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 21
+    },
+    {
+      "name": "西街 · 沿街商铺",
+      "frames": 300,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 23
+    },
+    {
+      "name": "沿街向东",
+      "frames": 300,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 23
+    },
+    {
+      "name": "飞越中心城区",
+      "frames": 479,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 21
+    },
+    {
+      "name": "商务区上空",
+      "frames": 360,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 16
+    },
+    {
+      "name": "东区 · 街道路口",
+      "frames": 360,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 14
+    },
+    {
+      "name": "路口转向",
+      "frames": 179,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 14
+    },
+    {
+      "name": "返回滨海上空",
+      "frames": 420,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 20
+    },
+    {
+      "name": "滨海天际线",
+      "frames": 541,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 15
+    }
+  ]
+}

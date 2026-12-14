@@ -1,0 +1,15 @@
+{
+  "name": "两街段样例",
+  "tileset": "tileset.json",
+  "origin": [0, 0, 0],
+  "stops": [
+    { "label": "鸟瞰", "seconds": 0, "position": [-45, -115, 92], "heading": 22, "pitch": -36, "tiles": ["coarse.gltf"] },
+    { "label": "下探至入口", "seconds": 2.8, "position": [-19, -8, 1.7], "heading": 14, "pitch": 4, "inspect": true, "tiles": ["west.gltf"] },
+    { "label": "沿街跨界", "seconds": 5.8, "position": [5, -12, 1.7], "heading": -18, "pitch": 4, "inspect": true, "tiles": ["west.gltf", "east.gltf"] },
+    { "label": "查看店招", "seconds": 8, "position": [20, -10, 1.7], "heading": 0, "pitch": 13, "inspect": true, "tiles": ["east.gltf"] },
+    { "label": "沿路缘向东", "seconds": 9.4, "position": [23, -8, 1.7], "heading": 72, "pitch": -6, "inspect": true, "tiles": ["east.gltf"] },
+    { "label": "掉头 180°", "seconds": 10.3, "position": [23, -8, 1.7], "heading": 252, "pitch": -6, "inspect": true, "tiles": ["west.gltf", "east.gltf"] },
+    { "label": "向西返回街口", "seconds": 13.4, "position": [-12, -8, 1.7], "heading": 288, "pitch": -4 },
+    { "label": "拉远至鸟瞰", "seconds": 16, "position": [-45, -115, 92], "heading": 382, "pitch": -36 }
+  ]
+}

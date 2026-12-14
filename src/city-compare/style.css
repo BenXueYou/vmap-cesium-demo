@@ -48,6 +48,13 @@ input { accent-color: var(--ink); }
 .study-controls { padding: 16px; }
 .study-controls p { margin: 0 0 14px; font-size: .86rem; color: var(--muted); }
 .view-label { display: block; font-size: .86rem; font-weight: 700; margin-bottom: 5px; }
+#sky-clock { margin: 14px 0 0; padding: 8px; border: 1px solid var(--rule); font-size: .86rem; min-width: 0; }
+#sky-clock legend { font-weight: 700; }
+#sky-readout { float: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+#sky-time { width: 100%; margin: 8px 0; accent-color: var(--ink); }
+.sky-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+#sky-clock button { margin: 0; padding: 5px 0; font-size: .82rem; }
+#sky-clock button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .option { display: flex; align-items: center; gap: 7px; margin: 14px 0 6px; font-size: .88rem; }
 .study-controls select, .study-controls button { width: 100%; }
 .study-controls button + button { margin-top: 6px; }

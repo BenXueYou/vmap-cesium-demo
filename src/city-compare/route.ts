@@ -1,5 +1,6 @@
 export type Position = [east: number, north: number, up: number]
 
+// 相机位置采用局部东、北、上坐标（米），朝向与俯仰采用角度。
 export interface Pose {
   position: Position
   heading: number
@@ -24,15 +25,32 @@ function stop(label: string, seconds: number, position: Position, heading: numbe
 export const puddleView = stop('水洼', 0, [-10, -6.7, 1.7], 10, -13)
 export const signReflectionView = stop('水洼倒影', 0, [-9.9, -4.55, 1.7], 4, -32)
 
-export const materialViews = [
-  stop('正视', 0, [-9, -11, 3.8], 0, -1),
-  stop('斜视', 0, [-18, -10, 3.2], 43, -4),
-  stop('贴近', 0, [-10, -1.9, 1.7], 12, 5),
-  puddleView,
-  signReflectionView,
-  stop('门口正视', 0, [-10.12, -4.20, 1.7], 4, 0),
-  stop('贴墙斜视', 0, [-7.25, -1.85, 1.85], -24, 1),
-  stop('沿路缘回望', 0, [-7.95, -4.85, 1.7], -49, -26),
+export const cityViews = [
+  stop('滨海天际线', 0, [-203, -453, 142], 33, -16),
+  stop('东岸商务区', 0, [46, 22, 52], 38, -17),
+  stop('中央公园', 0, [-132, -27, 37], 25, -28),
+  stop('西街 · 沿街商铺', 0, [-316, 91, 1.8], 48, 5),
+  stop('北区 · 林荫大道', 0, [51, 275, 2.2], 2, 3),
+  stop('南岸 · 游艇码头', 0, [-149, -396, 5.2], 15, -5),
+  stop('东区 · 街道路口', 0, [249, 92, 2], 48, 4),
+]
+
+export const cityRoute = [
+  cityViews[0],
+  stop('滨海长廊', 5, [-153, -406, 19], 15, -12),
+  { ...cityViews[5], seconds: 8 },
+  stop('越过南岸', 13, [-204, -300, 118], 5, -29),
+  stop('公园上空', 19, [-109, -48, 94], 20, -37),
+  { ...cityViews[2], seconds: 22 },
+  stop('西街上空', 28, [-339, 92, 64], 77, -24),
+  { ...cityViews[3], seconds: 33 },
+  stop('沿街向东', 38, [-274, 92, 1.8], 83, 5),
+  stop('飞越中心城区', 46, [24, 92, 124], 68, -32),
+  stop('商务区上空', 52, [150, 92, 107], 78, -32),
+  { ...cityViews[6], seconds: 58 },
+  stop('路口转向', 61, [249, 92, 2], -8, 3),
+  stop('返回滨海上空', 68, [250, 92, 161], -110, -28),
+  { ...cityViews[0], seconds: 77, heading: -327 },
 ]
 
 export const streetViews = [
@@ -72,6 +90,7 @@ export const pressureRoute = [
   { ...puddleView, label: '回到港湾咖啡', seconds: 85, heading: 370 },
 ]
 
+// 按回放秒数在相邻机位间插值，同时返回当前路段编号用于归集统计。
 export function sampleRoute(stops: readonly Stop[], seconds: number) {
   const nextIndex = stops.findIndex((item, index) =>
     index > 0 && item.seconds > seconds)
@@ -86,6 +105,7 @@ export function sampleRoute(stops: readonly Stop[], seconds: number) {
       interpolate(from.position[1], to.position[1]),
       interpolate(from.position[2], to.position[2]),
     ],
+    // 顺着路线配置中的角度变化插值，保留超过 360° 时指定的转向。
     heading: interpolate(from.heading, to.heading),
     pitch: interpolate(from.pitch, to.pitch),
   }
@@ -97,6 +117,7 @@ export const near = 0.08
 export const far = 6500
 export const origin: Position = [0, 0, 0]
 
+// 将朝向和俯仰转换成东、北、上坐标系中的单位视线。
 export function direction(pose: Pose): Position {
   const heading = pose.heading * Math.PI / 180
   const pitch = pose.pitch * Math.PI / 180

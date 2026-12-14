@@ -22,9 +22,7 @@
       <div class="study-layout">
         <aside class="study-panel" aria-label="场景设置">
           <nav class="scene-nav" aria-label="对照场景">
-            <button type="button" data-example="material" aria-pressed="true">街角材质</button>
-            <button type="button" data-example="model" aria-pressed="false">双街段模型</button>
-            <button type="button" data-example="tour" aria-pressed="false">城市漫游</button>
+            <button type="button" data-example="tour" aria-pressed="true">城市漫游</button>
             <button type="button" id="open-dock">雨夜码头 · 六种材质</button>
           </nav>
           <div class="study-controls">
@@ -32,14 +30,35 @@
             <label class="view-label" for="view">观察机位</label>
             <select id="view"></select>
             <div id="lighting-controls">
-              <label class="option"><input type="checkbox" id="dusk" /> 傍晚光照</label>
+              <label class="option" id="dusk-option"><input type="checkbox" id="dusk" /> 傍晚光照</label>
+              <fieldset id="sky-clock" hidden>
+                <legend>天空与光照</legend>
+                <label for="sky-time">北京时间</label>
+                <output id="sky-readout" for="sky-time"></output>
+                <input
+                  id="sky-time"
+                  type="range"
+                  min="0"
+                  max="1435"
+                  step="5"
+                />
+                <div class="sky-presets">
+                  <button type="button" data-minute="350">晨曦</button>
+                  <button type="button" data-minute="765">白天</button>
+                  <button type="button" data-minute="1060">日落</button>
+                  <button type="button" data-minute="1095">蓝调</button>
+                  <button type="button" data-minute="1155">月升</button>
+                  <button type="button" data-minute="1320">深夜</button>
+                </div>
+                <label class="option"><input id="night-lights" type="checkbox" checked /> 夜景照明与泛光</label>
+              </fieldset>
               <label class="option"><input type="checkbox" id="reflection" /> 水洼反射</label>
               <p id="reflection-note">在城市漫游中查看水洼反射。</p>
             </div>
-            <div id="model-controls" hidden>
-              <label class="option"><input type="checkbox" id="unbatched" /> 逐个绘制重复构件</label>
-            </div>
             <div id="tour-controls" hidden>
+              <label class="option"><input type="checkbox" id="world" /> 青岛湾区 · 地球与海港</label>
+              <p id="world-note" hidden>五四广场与奥帆中心附近 · 虚拟城区。滚轮缩放，拖动浏览；可从机位列表返回码头。影像 © Esri、Maxar、Earthstar Geographics 与 GIS 用户社区。</p>
+              <label class="option"><input type="checkbox" id="panorama" /> 全城巡游路线</label>
               <label class="option"><input type="checkbox" id="enhanced" /> 增强光影</label>
               <label class="option"><input type="checkbox" id="pressure" /> 多街区压力路线</label>
               <label class="option"><input type="checkbox" id="hd" /> 1080p 采样</label>
@@ -72,7 +91,7 @@
             aria-describedby="manual-help"
           ></div>
           <div class="stage-caption">
-            <output id="status" role="status">正在加载街角材质…</output>
+            <output id="status" role="status">正在加载场景…</output>
             <div class="stage-actions">
               <button id="capture" type="button" disabled>保存截图</button>
               <button id="export" type="button" disabled>下载采样数据</button>

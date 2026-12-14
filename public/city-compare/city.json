@@ -6,156 +6,986 @@
   "root": {
     "boundingVolume": {
       "box": [
+        20.0,
         0.0,
-        0.0,
-        39.175,
+        47.5,
+        530.0,
+        0,
+        0,
+        0,
         500.0,
         0,
         0,
         0,
-        500.0,
-        0,
-        0,
-        0,
-        39.824999999999996
+        48.5
       ]
     },
-    "geometricError": 120,
+    "geometricError": 130,
     "children": [
       {
         "boundingVolume": {
           "box": [
+            20.0,
             0.0,
-            0.0,
-            39.175,
+            47.5,
+            530.0,
+            0,
+            0,
+            0,
             500.0,
             0,
             0,
             0,
-            500.0,
-            0,
-            0,
-            0,
-            39.824999999999996
+            48.5
           ]
         },
-        "geometricError": 2,
+        "geometricError": 130,
         "content": {
-          "uri": "city-overview.glb"
+          "uri": "city-coast.glb"
         },
         "children": [
           {
             "boundingVolume": {
               "box": [
-                -250.0,
-                -250.0,
-                39.175,
-                250.0,
+                -357.5,
+                -210.5,
+                47.875,
+                102.5,
                 0,
                 0,
                 0,
-                250.0,
+                102.5,
                 0,
                 0,
                 0,
-                39.824999999999996
+                48.125
               ]
             },
-            "geometricError": 0,
+            "geometricError": 1.35,
             "content": {
-              "uri": "city-block-0.glb"
-            }
+              "uri": "city-0-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -357.5,
+                    -210.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-0-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
           },
           {
             "boundingVolume": {
               "box": [
-                250.0,
-                -250.0,
-                39.175,
-                250.0,
+                -157.5,
+                -210.5,
+                47.875,
+                102.5,
                 0,
                 0,
                 0,
-                250.0,
+                102.5,
                 0,
                 0,
                 0,
-                39.824999999999996
+                48.125
               ]
             },
-            "geometricError": 0,
+            "geometricError": 1.35,
             "content": {
-              "uri": "city-block-1.glb"
-            }
+              "uri": "city-1-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -157.5,
+                    -210.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-1-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
           },
           {
             "boundingVolume": {
               "box": [
-                -250.0,
-                250.0,
-                39.175,
-                250.0,
+                42.5,
+                -210.5,
+                47.875,
+                102.5,
                 0,
                 0,
                 0,
-                250.0,
+                102.5,
                 0,
                 0,
                 0,
-                39.824999999999996
+                48.125
               ]
             },
-            "geometricError": 0,
+            "geometricError": 1.35,
             "content": {
-              "uri": "city-block-2.glb"
-            }
+              "uri": "city-2-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    42.5,
+                    -210.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-2-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
           },
           {
             "boundingVolume": {
               "box": [
-                250.0,
-                250.0,
-                39.175,
-                250.0,
+                242.5,
+                -210.5,
+                47.875,
+                102.5,
                 0,
                 0,
                 0,
-                250.0,
+                102.5,
                 0,
                 0,
                 0,
-                39.824999999999996
+                48.125
               ]
             },
-            "geometricError": 0,
+            "geometricError": 1.35,
             "content": {
-              "uri": "city-block-3.glb"
-            }
+              "uri": "city-3-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    242.5,
+                    -210.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-3-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
           },
           {
             "boundingVolume": {
               "box": [
-                0.0,
-                24.0,
-                21.225,
-                122.0,
+                442.5,
+                -210.5,
+                47.875,
+                102.5,
                 0,
                 0,
                 0,
-                128.0,
+                102.5,
                 0,
                 0,
                 0,
-                21.775000000000002
+                48.125
               ]
             },
-            "geometricError": 0,
+            "geometricError": 1.35,
             "content": {
-              "uri": "district.glb"
-            }
+              "uri": "city-4-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    442.5,
+                    -210.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-4-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                -357.5,
+                -10.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-5-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -357.5,
+                    -10.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-5-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                -157.5,
+                -10.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-6-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -157.5,
+                    -10.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-6-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                42.5,
+                -10.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-7-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    42.5,
+                    -10.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-7-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                242.5,
+                -10.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-8-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    242.5,
+                    -10.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-8-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                442.5,
+                -10.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-9-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    442.5,
+                    -10.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-9-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                -357.5,
+                189.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-10-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -357.5,
+                    189.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-10-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                -157.5,
+                189.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-11-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -157.5,
+                    189.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-11-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                42.5,
+                189.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-12-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    42.5,
+                    189.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-12-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                242.5,
+                189.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-13-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    242.5,
+                    189.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-13-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                442.5,
+                189.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-14-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    442.5,
+                    189.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-14-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                -357.5,
+                389.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-15-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -357.5,
+                    389.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-15-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                -157.5,
+                389.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-16-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -157.5,
+                    389.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-16-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                42.5,
+                389.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-17-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    42.5,
+                    389.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-17-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                242.5,
+                389.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-18-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    242.5,
+                    389.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-18-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                442.5,
+                389.5,
+                47.875,
+                102.5,
+                0,
+                0,
+                0,
+                102.5,
+                0,
+                0,
+                0,
+                48.125
+              ]
+            },
+            "geometricError": 1.35,
+            "content": {
+              "uri": "city-19-skyline.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    442.5,
+                    389.5,
+                    47.875,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    102.5,
+                    0,
+                    0,
+                    0,
+                    48.125
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "city-19-street.glb"
+                }
+              }
+            ],
+            "refine": "REPLACE"
           }
         ],
-        "refine": "REPLACE"
+        "refine": "ADD"
       },
       {
         "boundingVolume": {

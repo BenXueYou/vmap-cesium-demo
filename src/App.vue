@@ -46,12 +46,14 @@ import createPolygon from "./components/createPolygon";
 import { useHeatmapHelper } from "./hooks/useHeatmapHelper";
 import { defaultHeatmapData, defaultHeatmapColors } from "./z.const";
 import Toolbar from "./components/Toolbar.vue";
+import { createFlowArrowLineDemo } from "./flowline2/demo";
 
 const message = ref("");
 const is3D = ref(true);
 let mapTools = null;
 let viewer = null;
 let drawHandler = null;
+let flowArrowLineDemo = null;
 const polygonEntities = [];
 
 const viewerRef = ref();
@@ -100,6 +102,8 @@ onMounted(async () => {
     mapTools = new CesiumMapTools(config);
     viewer = await mapTools.initialize();
     viewerRef.value = viewer;
+
+    drawGreenFlowRoute();
 
     initHeatmapDemo();
     
@@ -196,6 +200,17 @@ const initHeatmapDemo = () => {
   if (heatmapAutoUpdate.value) {
     setHeatmapAutoUpdate({ enabled: true, viewPaddingRatio: 0.2 });
   }
+};
+
+const drawGreenFlowRoute = () => {
+  if (!viewer) return;
+
+  if (flowArrowLineDemo?.flowArrowLine) {
+    flowArrowLineDemo.flowArrowLine.destroy();
+    flowArrowLineDemo = null;
+  }
+
+  flowArrowLineDemo = createFlowArrowLineDemo(viewer);
 };
 
 // 基础地图功能
@@ -359,6 +374,11 @@ const drawVerticalLine = () => {
 const clearAll = () => {
   if (mapTools) {
     destroyDrawHandler();
+    if (flowArrowLineDemo?.flowArrowLine) {
+      flowArrowLineDemo.flowArrowLine.clear();
+      flowArrowLineDemo.flowArrowLine.destroy();
+      flowArrowLineDemo = null;
+    }
     mapTools.clearAll();
     message.value = "已清除所有绘制内容";
     setTimeout(() => {
@@ -414,6 +434,10 @@ const startDraw = () => {
 // 清理资源
 onBeforeUnmount(() => {
   destroyDrawHandler();
+  if (flowArrowLineDemo?.flowArrowLine) {
+    flowArrowLineDemo.flowArrowLine.destroy();
+    flowArrowLineDemo = null;
+  }
   if (mapTools) {
     mapTools.destroy();
   }

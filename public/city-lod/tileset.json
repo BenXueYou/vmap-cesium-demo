@@ -1,0 +1,71 @@
+{
+  "asset": {
+    "version": "1.1"
+  },
+  "geometricError": 120,
+  "root": {
+    "boundingVolume": {
+      "box": [
+        0,
+        0,
+        7,
+        32,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0,
+        8
+      ]
+    },
+    "geometricError": 10,
+    "refine": "REPLACE",
+    "transform": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      6378137,
+      0,
+      0,
+      1
+    ],
+    "content": {
+      "uri": "coarse.gltf"
+    },
+    "children": [
+      {
+        "boundingVolume": {
+          "box": [
+            0,
+            0,
+            7,
+            32,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            8
+          ]
+        },
+        "geometricError": 0,
+        "content": {
+          "uri": "detail.gltf"
+        }
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { summarizeFrames } from '../src/city-compare/measurements.ts'
+import { summarizeFrames } from '../src/city-compare/study/measurements.ts'
 
 test('segment measurements retain long frames and empty rendered frames', () => {
   assert.deepEqual(summarizeFrames([

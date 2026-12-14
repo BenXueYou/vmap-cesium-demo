@@ -19,7 +19,8 @@ function entry(engine, example, delayed = false) {
   const params = new URLSearchParams({ engine, scene: example })
   if (delayed) params.set('delay', '1')
   if (example === 'tour') {
-    for (const name of ['hd', 'enhanced', 'reflection', 'pressure', 'adaptive']) {
+    params.set('panorama', '0')
+    for (const name of ['hd', 'enhanced', 'reflection', 'pressure', 'adaptive', 'panorama']) {
       if (process.env[`CITY_${name.toUpperCase()}`] === '1') params.set(name, '1')
     }
     if (mode === 'arrivals') params.set('record', '1')
@@ -125,98 +126,9 @@ async function verifyViews(engine) {
       if (detail.includes('Shader Error')) shaderErrors.push(detail)
       console.error(page.url(), detail)
     })
-    await open(page, engine, 'material')
-    assert.equal(await page.getByRole('checkbox', { name: '水洼反射' }).isEnabled(), engine === 'three')
-    for (const [label, name] of [['正视', 'front'], ['斜视', 'oblique'], ['贴近', 'close'], ['水洼', 'puddle']]) {
-      await selectView(page, label)
-      await screenshot(page, `${engine}-material-${name}`)
-    }
-    if (engine === 'three') {
-      await page.waitForTimeout(1500)
-      const baseline = await sample(page, 'three-puddle-base')
-      await page.getByRole('checkbox', { name: '水洼反射' }).check()
-      await screenshot(page, 'three-material-reflection')
-      await page.waitForTimeout(1500)
-      const reflection = await sample(page, 'three-puddle-reflection')
-      assert.ok(reflection.drawCalls > baseline.drawCalls)
-      await page.getByRole('checkbox', { name: '水洼反射' }).uncheck()
-    }
-    for (const [label, name] of [
-      ['门口正视', 'door'], ['贴墙斜视', 'window'], ['沿路缘回望', 'drain'],
-    ]) {
-      await selectView(page, label)
-      await screenshot(page, `${engine}-street-corner-${name}`)
-    }
-    await selectView(page, '水洼')
-    const dusk = page.getByRole('checkbox', { name: '傍晚光照' })
-    await dusk.check()
-    await screenshot(page, `${engine}-street-corner-dusk`)
-    const duskSample = await sample(page, `${engine}-street-corner-dusk`)
-    assert.equal(duskSample.lighting, 'dusk')
-    assert.ok(duskSample.visibleContent.includes('corner.glb'))
-    if (engine === 'three') {
-      const reflection = page.getByRole('checkbox', { name: '水洼反射' })
-      await reflection.check()
-      await screenshot(page, 'three-street-corner-dusk-reflection')
-      assert.deepEqual(shaderErrors, [])
-      await reflection.uncheck()
-    }
-    await page.getByRole('radio', { name: engine === 'three' ? 'Cesium' : 'Three.js' }).check()
-    await ready(page)
-    assert.equal(await dusk.isChecked(), true)
-    assert.equal(await page.locator('#view option:checked').textContent(), '水洼')
-    const switched = await sample(page, `${engine}-street-corner-dusk-switched`)
-    assert.equal(switched.lighting, 'dusk')
-    assert.deepEqual(switched.pose, duskSample.pose)
-    await page.getByRole('radio', { name: engine === 'three' ? 'Three.js' : 'Cesium' }).check()
-    await ready(page)
-    await dusk.uncheck()
-    assert.equal((await sample(page, `${engine}-street-corner-daylight`)).lighting, 'daylight')
-    await selectView(page, '贴近')
-    await sample(page, `${engine}-material`)
-    const capturing = page.waitForEvent('download')
-    await page.getByRole('button', { name: '保存截图' }).click()
-    const capture = await capturing
-    assert.match(capture.suggestedFilename(), /\.png$/)
-    await capture.saveAs(join(output, `${engine}-canvas-capture.png`))
-    await page.getByRole('radio', { name: engine === 'three' ? 'Cesium' : 'Three.js' }).check()
-    await ready(page)
-    assert.equal(await page.getByRole('combobox', { name: '观察机位' }).inputValue(), '2')
-    await page.getByRole('radio', { name: engine === 'three' ? 'Three.js' : 'Cesium' }).check()
-    await ready(page)
-
-    const failure = '**/city-compare/corner.glb'
-    await page.route(failure, request => request.abort())
-    await page.reload()
-    await page.getByRole('button', { name: '重新加载场景' }).waitFor()
-    await page.unroute(failure)
-    await page.getByRole('button', { name: '重新加载场景' }).click()
-    await ready(page)
-
-    await page.getByRole('button', { name: '双街段模型' }).click()
-    await ready(page)
-    await page.waitForFunction(() => {
-      const content = document.querySelector('#viewport').dataset.content
-      return content.includes('west.glb') && content.includes('east.glb')
-    })
-    for (const [label, name] of [
-      ['共同边界', 'seam'], ['门洞侧壁', 'entrance'], ['店招', 'sign'], ['路缘', 'curb'],
-    ]) {
-      await selectView(page, label)
-      await screenshot(page, `${engine}-model-${name}`)
-    }
-    await selectView(page, '共同边界')
-    await page.waitForTimeout(1500)
-    const batched = await sample(page, `${engine}-model-batched`)
-    await page.getByRole('checkbox', { name: '逐个绘制重复构件' }).check()
-    await ready(page)
-    await page.waitForFunction(() => document.querySelector('#viewport').dataset.content.includes('east-unbatched.glb'))
-    await page.waitForTimeout(1500)
-    const unbatched = await sample(page, `${engine}-model-unbatched`)
-    assert.ok(unbatched.drawCalls > batched.drawCalls, `${engine} should draw fewer calls after batching`)
-
-    await page.getByRole('button', { name: '城市漫游' }).click()
-    await ready(page)
+    await open(page, engine, 'tour')
+    assert.equal(await page.getByRole('button', { name: '街角材质' }).count(), 0)
+    assert.equal(await page.getByRole('button', { name: '双街段模型' }).count(), 0)
     await screenshot(page, `${engine}-tour-overview`)
     await selectView(page, '水洼')
     await page.waitForFunction(() => document.querySelector('#viewport').dataset.content.includes('west.glb'))
@@ -245,7 +157,7 @@ async function verifyViews(engine) {
     assert.ok(Math.abs(after.pose.position[1] - before.pose.position[1]) < 6)
     assert.ok(after.pose.heading < before.pose.heading)
     await page.getByRole('button', { name: '退出步行' }).click()
-    console.log(`${engine}: capture, engine switch, model batching and manual movement verified`)
+    console.log(`${engine}: tour lighting, reflection and manual movement verified`)
   } finally {
     await session.close()
   }
@@ -467,11 +379,50 @@ async function verifySharedCity(engine) {
   }
 }
 
+async function verifyCityDistricts(engine) {
+  const session = await context()
+  try {
+    const page = await session.newPage()
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('response', response => {
+      if (response.status() >= 400 && response.url().includes('/city-compare/')) errors.push(response.url())
+    })
+    await page.goto(`${base}/city-compare.html?engine=${engine}`)
+    await ready(page)
+    const select = page.getByRole('combobox', { name: '观察机位' })
+    for (const [label, name, sector] of [
+      ['城区鸟瞰', 'overview', null], ['滨海天际线', 'coast', null], ['西街 · 沿街商铺', 'shops', 10],
+      ['东岸商务区', 'towers', null], ['中央公园', 'park', 6], ['南岸 · 游艇码头', 'marina', null],
+      ['北区 · 林荫大道', 'avenue', 12], ['东区 · 街道路口', 'crossing', 13],
+    ]) {
+      await select.selectOption({ label })
+      await page.waitForFunction(index => {
+        const content = document.querySelector('#viewport').dataset.content
+        return index === null ? /city-\d+-/.test(content) : content.includes(`city-${index}-street.glb`)
+      }, sector, { timeout: 15000 })
+      await page.waitForLoadState('networkidle')
+      await screenshot(page, `${engine}-${name}`)
+    }
+    await page.getByRole('button', { name: '步行', exact: true }).click()
+    if (engine === 'hybrid')
+      await page.waitForFunction(() => document.querySelector('#viewport').dataset.engine === 'three')
+    const current = await sample(page, `${engine}-east-walk`)
+    assert.ok(current.pose.position[0] > 240 && current.pose.position[1] > 80)
+    await page.getByRole('button', { name: '退出步行' }).click()
+    assert.deepEqual(errors, [])
+    console.log(`${engine}: eight city viewpoints and local walk verified`)
+  } finally {
+    await session.close()
+  }
+}
+
 try {
   const requestedEngine = process.env.CITY_ENGINE
-  const engines = requestedEngine ? [requestedEngine] : ['study', 'study-route'].includes(mode) ? ['cesium', 'three', 'hybrid'] : ['cesium', 'three']
+  const engines = requestedEngine ? [requestedEngine] : ['study', 'study-route', 'districts'].includes(mode) ? ['cesium', 'three', 'hybrid'] : ['cesium', 'three']
   for (const engine of engines) {
-    if (mode === 'study') await verifySharedCity(engine)
+    if (mode === 'districts') await verifyCityDistricts(engine)
+    else if (mode === 'study') await verifySharedCity(engine)
     else if (mode === 'study-route') {
       const session = await context()
       try {
@@ -481,7 +432,12 @@ try {
         else await playRoute(page)
         const data = await sample(page, `${engine}-route`)
         assert.ok(data.segments.length > 0)
-        if (engine === 'hybrid' && process.env.CITY_PRESSURE !== '1') {
+        if (process.env.CITY_PANORAMA === '1') {
+          assert.equal(data.segments.length, 14)
+          assert.ok(data.visibleContent.includes('city-coast.glb'))
+          assert.ok(data.visibleContent.filter(name => name.endsWith('-street.glb')).length >= 4)
+          assert.deepEqual(data.failures, [])
+        } else if (engine === 'hybrid' && process.env.CITY_PRESSURE !== '1') {
           assert.ok(data.handoffs.some(({ handoff }) => handoff.engine === 'three'))
           assert.equal(data.activeEngine, 'cesium')
         }

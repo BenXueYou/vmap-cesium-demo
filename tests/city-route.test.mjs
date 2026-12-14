@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { puddleView, route, sampleRoute } from '../src/city-compare/route.ts'
+import { cityRoute, puddleView, route, sampleRoute } from '../src/city-compare/route.ts'
+import { hybridTarget, readyForStreet } from '../src/city-compare/tileNavigation.ts'
+
+test('city tour enters both shopping districts and waits for the local street in hybrid mode', () => {
+  const west = sampleRoute(cityRoute, 33).pose
+  const east = sampleRoute(cityRoute, 58).pose
+  assert.ok(west.position[0] < -300 && east.position[0] > 200)
+  assert.equal(hybridTarget(east, 'cesium').engine, 'three')
+  assert.equal(readyForStreet(east, ['city-coast.glb', 'west.glb', 'city-10-street.glb']), false)
+  assert.equal(readyForStreet(east, ['city-13-street.glb']), true)
+  assert.equal(readyForStreet(west, ['city-10-street.glb']), true)
+  assert.equal(hybridTarget(sampleRoute(cityRoute, 77).pose, 'three').engine, 'cesium')
+})
 
 test('the shared route crosses the street seam and preserves the signed turn', () => {
   const cross = sampleRoute(route, 6)

@@ -1,20 +1,20 @@
-import manifest from '../../public/city-compare/manifest.json'
-import { bindManualNavigation } from './manualNavigation'
-import { summarizeFrames, type FrameSample } from './measurements'
-import type { CityRenderer, Engine, Example, Frame } from './renderer'
+import { bindDockScene } from './study/dockScene'
+import { selectInitialView, selectRoute, tourViews } from './study/sceneSelection'
+import { bindManualNavigation } from './study/manualNavigation'
+import { createComparisonReport, startPlayback } from './study/comparisonReport'
+import type { CityRenderer, Engine, Frame } from './rendering/renderer'
 import {
-  materialViews,
-  pressureRoute,
-  puddleView,
-  route,
+  cityRoute,
+  cityViews,
   sampleRoute,
-  signReflectionView,
-  streetViews,
   type Pose,
 } from './route'
 import './style.css'
-import { enterWalk } from './walking'
-import { hasCityCoverage } from './tileNavigation'
+import { enterWalk } from './study/walking'
+import {
+  inCity,
+  worldExtent,
+} from './geoScene'
 import '../dock-materials/style.css'
 
 function element<T extends HTMLElement>(selector: string): T {
@@ -33,60 +33,42 @@ const manual = element<HTMLButtonElement>('#manual')
 const cameraControls = element<HTMLFieldSetElement>('#camera-controls')
 const dusk = element<HTMLInputElement>('#dusk')
 const reflection = element<HTMLInputElement>('#reflection')
-const unbatched = element<HTMLInputElement>('#unbatched')
 const delay = element<HTMLInputElement>('#delay')
 const enhanced = element<HTMLInputElement>('#enhanced')
 const pressure = element<HTMLInputElement>('#pressure')
+const panorama = element<HTMLInputElement>('#panorama')
 const hd = element<HTMLInputElement>('#hd')
 const adaptive = element<HTMLInputElement>('#adaptive')
-const sceneButtons = document.querySelectorAll<HTMLButtonElement>('[data-example]')
 const query = new URLSearchParams(location.search)
-const cityStudy = element('.city-study')
-const dockScene = element('#dock-scene')
-const dockContent = element('#dock-content')
-const dockInterface = element<HTMLTemplateElement>('#dock-interface')
-const openDockButton = element<HTMLButtonElement>('#open-dock')
-const closeDockButton = element<HTMLButtonElement>('#close-dock')
-let dockController: AbortController | undefined
-const scenes = {
-  material: { description: '沿港湾咖啡店的门面观察橱窗、铺装和雨后积水。', views: materialViews },
-  model: { description: '沿两段街道检查立面接缝、门洞、台阶和路缘。', views: streetViews },
-  tour: { description: '从城区飞到雨后街角，或从水洼机位开始自由漫游。', views: [route[0], ...streetViews, puddleView, signReflectionView] },
-}
-
-interface Playback {
-  startedAt: number
-  previous?: number
-  samples: FrameSample[][]
-  peakBytes?: number
-  peakTileBytes: { cesium: number; three: number; overlap: number }
-  content: Set<string>
-  transitions: { ms: number; segment: number; visible: string[] }[]
-  handoffs: { ms: number; segment: number; handoff: NonNullable<Frame['handoff']> }[]
-  longFrames: { ms: number; segment: number; interval: number }[]
-}
-
+const nightLights = element<HTMLInputElement>('#night-lights')
+nightLights.checked = query.get('nightLights') !== '0'
+const clock = element<HTMLFieldSetElement>('#sky-clock')
+const skyTime = element<HTMLInputElement>('#sky-time')
+const readout = element<HTMLOutputElement>('#sky-readout')
+const presets = Array.from(clock.querySelectorAll<HTMLButtonElement>('button[data-minute]'))
+const requestedTime = query.get('time')
+skyTime.value = requestedTime && /^([01]\d|2[0-3]):[0-5]\d$/.test(requestedTime)
+  ? String(Number(requestedTime.slice(0, 2)) * 60 + Number(requestedTime.slice(3)))
+  : query.get('daylight') === '1' ? '765' : '1060'
+const world = element<HTMLInputElement>('#world')
+world.checked = query.get('world') === '1'
+const geographic = () => example === 'tour' && world.checked && !pressure.checked
 const requestedEngine = query.get('engine')
 let engine: Engine = requestedEngine === 'three' || requestedEngine === 'hybrid' ? requestedEngine : 'cesium'
 const requestedExample = query.get('scene')
-let example: Example = requestedExample === 'model' || requestedExample === 'tour' ? requestedExample : 'material'
-let pose: Pose = scenes[example].views[0]
+const example = 'tour'
+let views = tourViews(false, engine)
+let pose: Pose = views[0]
 let renderer: CityRenderer | undefined
 let controller: AbortController | undefined
 let animation = 0
-let playback: Playback | undefined
+const report = createComparisonReport()
+let playback: ReturnType<typeof startPlayback> | undefined
 let frame: Frame | undefined
-let firstVisibleAt: number | undefined
-let inspectionAt: number | undefined
-let firstDetailVisibleMs: number | undefined
-let fixedSamples: FrameSample[] = []
-let previousFixedTick: number | undefined
 let loadingAt = 0
 let evidence: ReturnType<typeof collect> | undefined
 let manualMode = false
 let walking = false
-let pendingInteraction: number | undefined
-let interactionSamples: number[] = []
 let resolutionScale = 1
 let scaleCheckAt = 0
 let scaleIntervals: number[] = []
@@ -94,9 +76,12 @@ let scaleChanges: { ms: number; scale: number; fps: number }[] = []
 let lastTick = 0
 let lastStatus = ''
 const currentView = 'current'
-const routeStops = () => pressure.checked ? pressureRoute : route
-const supportsReflection = () => example === 'tour' || engine !== 'cesium'
-const defaultEngine = () => engine === 'hybrid' ? example === 'tour' ? 'cesium' : 'three' : engine
+// 按当前漫游选项选择路线，播放、分段统计和导出共用这套关键帧。
+function routeStops() {
+  return selectRoute(pressure.checked, panorama.checked)
+}
+const supportsReflection = () => true
+const defaultEngine = () => engine === 'hybrid' ? 'cesium' : engine
 
 function show(message: string) {
   if (message === lastStatus) return
@@ -116,31 +101,41 @@ function setWalking(active: boolean) {
   manual.textContent = active ? '退出步行' : '步行'
 }
 
+/**
+ * 开始手动模式的函数
+ * 用于切换到手动操作模式，根据当前状态决定是否允许切换
+ * @returns {boolean} 返回布尔值表示是否成功切换到手动模式
+ */
 function beginManual() {
+  // 如果当前不是'tour'模式或者渲染器不存在，则不允许切换到手动模式
   if (example !== 'tour' || !renderer) return false
+  // 如果已经是手动模式，则直接返回true
   if (manualMode) return true
-  useCurrentView()
-  resetPlayback()
-  evidence = undefined
-  showSummary()
-  resetFixedSamples()
-  setManual(true)
-  return true
+
+  // 切换到手动模式的相关操作
+  useCurrentView()      // 使用当前视图
+  resetPlayback()       // 重置播放状态
+  evidence = undefined  // 清除证据
+  showSummary()         // 显示摘要
+  report.resetFixedSamples()   // 重置固定样本
+  setManual(true)       // 设置为手动模式
+  return true           // 返回表示成功切换到手动模式
 }
 
+/**
+ * 重置播放状态和相关控件功能的函数
+ * 当需要重新开始或重置播放时调用此函数
+ */
 function resetPlayback() {
-  playback = undefined
-  play.textContent = '回放路线'
-  dusk.disabled = false
-  reflection.disabled = !supportsReflection()
-  enhanced.disabled = false
-  pressure.disabled = false
-  hd.disabled = false
-}
-
-function resetFixedSamples() {
-  fixedSamples = []
-  previousFixedTick = undefined
+  playback = undefined // 将播放状态设置为未定义，表示当前没有正在进行的播放
+  play.textContent = '回放路线' // 更新播放按钮的文本为"回放路线"
+  dusk.disabled = false // 启用黄昏模式选项
+  clock.disabled = false // 启用时钟显示选项
+  reflection.disabled = !supportsReflection() // 根据设备是否支持反射效果来启用/禁用反射选项
+  enhanced.disabled = false // 启用增强效果选项
+  pressure.disabled = false // 启用压力显示选项
+  panorama.disabled = pressure.checked // 如果压力显示已选中，则禁用全景图选项
+  hd.disabled = false // 启用高清显示选项
 }
 
 function useCurrentView() {
@@ -151,77 +146,45 @@ function useCurrentView() {
   view.value = currentView
 }
 
+// 切换场景时同步可选机位和控件，并为下一轮渲染设置起始姿态。
 function configureScene() {
-  description.textContent = scenes[example].description
-  element('#lighting-controls').hidden = example === 'model'
-  for (const section of ['model', 'tour']) {
-    element(`#${section}-controls`).hidden = example !== section
-  }
-  viewport.dataset.navigation = String(example === 'tour')
-  if (example === 'tour') viewport.setAttribute('aria-describedby', 'manual-help')
-  else viewport.removeAttribute('aria-describedby')
-  for (const button of sceneButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.example === example))
-  }
-  view.replaceChildren(...scenes[example].views.map((item, index) =>
+  world.disabled = pressure.checked
+  element('#world-note').hidden = !geographic()
+  element('#dusk-option').hidden = geographic()
+  clock.hidden = !geographic()
+  views = tourViews(geographic(), engine)
+  description.textContent = '挑选街区自由浏览，或沿滨海、商业街与公园巡游。'
+  element('#tour-controls').hidden = false
+  viewport.dataset.navigation = 'true'
+  viewport.setAttribute('aria-describedby', 'manual-help')
+  view.replaceChildren(...views.map((item, index) =>
     new Option(item.label, String(index))))
-  view.value = '0'
-  pose = scenes[example].views[0]
+  const initialView = selectInitialView(views, geographic(), query.get('view'), panorama.checked, pressure.checked)
+  view.value = String(initialView)
+  pose = views[initialView]
 }
 
-function collect(run?: Playback) {
-  const gl = renderer?.canvas.getContext('webgl2')
-  const gpuInfo = gl?.getExtension('WEBGL_debug_renderer_info')
-  const resources = (performance.getEntriesByType('resource') as PerformanceResourceTiming[])
-    .filter(entry =>
-      entry.name.includes('/city-compare/') && entry.startTime >= loadingAt)
-    .map(entry => ({
-      url: entry.name,
-      ms: Math.round(entry.duration),
-      transferBytes: entry.transferSize,
-      decodedBytes: entry.decodedBodySize,
-      duringRoute: run ? entry.startTime >= run.startedAt : null,
-    }))
-  return {
-    assetVersion: manifest.version,
+// 把当前加载、渲染和交互采样汇总成可导出的对比记录。
+function collect(run?: ReturnType<typeof startPlayback>) {
+  return report.snapshot({
+    canvas: renderer?.canvas,
+    geographic: geographic(),
+    routeName: pressure.checked ? '多街区' : panorama.checked ? '全城巡游' : '港湾街',
     engine,
-    example,
-    unbatched: example === 'model' && unbatched.checked,
-    delay: example === 'tour' && delay.checked,
-    lighting: example !== 'model' && dusk.checked ? 'dusk' : 'daylight',
-    reflection: example !== 'model' && supportsReflection() && reflection.checked,
-    enhanced: example === 'tour' && enhanced.checked,
-    pressure: example === 'tour' && pressure.checked,
-    groundMode: walking ? 'walk' : 'map',
-    activeEngine: frame?.handoff?.engine ?? defaultEngine(),
-    adaptiveResolution: example === 'tour' && adaptive.checked,
+    delay: delay.checked,
+    lighting: geographic() ? readout.value : dusk.checked ? 'dusk' : 'daylight',
+    nightLights: geographic() && nightLights.checked,
+    reflection: supportsReflection() && reflection.checked,
+    enhanced: enhanced.checked,
+    pressure: pressure.checked,
+    walking,
+    adaptive: adaptive.checked,
     scaleChanges,
-    peakTileBytes: run?.peakTileBytes ?? null,
-    handoffs: run?.handoffs ?? [],
-    longFrames: run?.longFrames ?? [],
-    interactionToDrawMs: interactionSamples,
-    userAgent: navigator.userAgent,
-    gpu: gl && gpuInfo ? String(gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL)) : null,
-    viewport: [innerWidth, innerHeight],
-    drawingBuffer: renderer ? [renderer.canvas.width, renderer.canvas.height] : null,
-    firstVisibleMs: firstVisibleAt === undefined ? null : Math.round(firstVisibleAt - loadingAt),
     view: view.selectedOptions[0]?.text ?? null,
     pose,
-    firstDetailVisibleMs: firstDetailVisibleMs ?? null,
-    fixedViewFrames: summarizeFrames(fixedSamples),
-    visibleContent: run ? [...run.content] : frame?.content,
-    transitions: run?.transitions ?? [],
-    drawCalls: frame?.drawCalls ?? null,
-    memory: frame?.memory ? { ...frame.memory, routePeakBytes: run?.peakBytes ?? null } : null,
-    failures: frame?.failures ?? [],
-    resources,
-    transferBytes: resources.reduce((total, request) =>
-      total + request.transferBytes, 0),
-    segments: run?.samples.map((samples, index) => ({
-      name: routeStops()[index + 1].label,
-      ...summarizeFrames(samples),
-    })) ?? [],
-  }
+    frame,
+    routeStops,
+  }, run)
 }
 
 function showSummary() {
@@ -245,66 +208,24 @@ function download(data: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
+// 在相同的页面层记录各引擎的可见内容、首帧耗时和逐段播放数据。
 function observeFrame(now: number, segment: number) {
   if (!renderer) return
   frame = renderer.draw(pose)
   viewport.dataset.engine = frame.handoff?.engine ?? defaultEngine()
-  const visible = frame.content.length > 0
-  if (visible && pendingInteraction !== undefined) {
-    interactionSamples.push(Math.round(performance.now() - pendingInteraction))
-    if (interactionSamples.length > 240) interactionSamples.shift()
-    pendingInteraction = undefined
-  }
   const names = frame.content.join(',')
   if (viewport.dataset.content !== names) viewport.dataset.content = names
-  if (visible && (example !== 'tour' || hasCityCoverage(frame.content)) && firstVisibleAt === undefined) {
-    firstVisibleAt = performance.now()
+  if (report.observeFrame(frame, now, segment, engine, manualMode, playback)) {
     capture.disabled = false
     exportButton.disabled = false
     play.disabled = false
     manual.disabled = false
     cameraControls.disabled = false
   }
-  const detailVisible = frame.content.some(name =>
-    /^(west|east|corner)/.test(name))
-  if (inspectionAt !== undefined && firstDetailVisibleMs === undefined && detailVisible) {
-    firstDetailVisibleMs = Math.round(performance.now() - inspectionAt)
-  }
-  if (playback) {
-    if (playback.previous !== undefined) {
-      const interval = now - playback.previous
-      playback.samples[segment].push({ interval, visible, calls: frame.drawCalls })
-      if (interval > 100) playback.longFrames.push({ ms: Math.round(now - playback.startedAt), segment, interval })
-    }
-    playback.previous = now
-    if (frame.memory) playback.peakBytes = Math.max(playback.peakBytes ?? 0, frame.memory.bytes)
-    const handoff = frame.handoff
-    const peaks = playback.peakTileBytes
-    peaks.cesium = Math.max(peaks.cesium, handoff?.cesiumBytes ?? (engine === 'cesium' ? frame.memory?.bytes ?? 0 : 0))
-    peaks.three = Math.max(peaks.three, handoff?.threeBytes ?? (engine === 'three' ? frame.memory?.bytes ?? 0 : 0))
-    if (handoff?.overlapping) peaks.overlap = Math.max(peaks.overlap, (handoff.cesiumBytes ?? 0) + (handoff.threeBytes ?? 0))
-    const lastHandoff = playback.handoffs.at(-1)?.handoff
-    if (handoff && (!lastHandoff || handoff.transitions !== lastHandoff.transitions || handoff.overlapping !== lastHandoff.overlapping)) {
-      playback.handoffs.push({ ms: Math.round(now - playback.startedAt), segment, handoff })
-    }
-    const content = playback.content
-    frame.content.forEach(name =>
-      content.add(name))
-    const layers = [...new Set(frame.content)].sort()
-    const previous = playback.transitions.at(-1)
-    if (!previous || previous.visible.join() !== layers.join() || previous.segment !== segment) {
-      playback.transitions.push({ ms: Math.round(now - playback.startedAt), segment, visible: layers })
-    }
-  } else if (!manualMode && visible) {
-    if (previousFixedTick !== undefined) {
-      fixedSamples.push({ interval: now - previousFixedTick, visible, calls: frame.drawCalls })
-      if (fixedSamples.length > 180) fixedSamples.shift()
-    }
-    previousFixedTick = now
-  }
   retry.hidden = !frame.failures.length
 }
 
+// 路线回放和手动导航共同更新 pose，渲染器只接收最终相机姿态。
 function tick(now: number) {
   if (!renderer) return
   let routeFrame: ReturnType<typeof sampleRoute> | undefined
@@ -314,6 +235,7 @@ function tick(now: number) {
   } else if (manualMode) {
     navigation.tick(now - lastTick)
   }
+  // 按时间窗口估算帧率，低帧率时降分辨率，达到较高阈值后再升回。
   if (lastTick && example === 'tour' && adaptive.checked) {
     scaleIntervals.push(now - lastTick)
     if (now - scaleCheckAt >= 1250) {
@@ -346,7 +268,7 @@ function tick(now: number) {
       : manualMode ? walking ? '步行' : '地图浏览'
         : view.selectedOptions[0]?.text ?? '当前机位'
   if (failed) show(`${caption} · ${failed} 个资源加载失败`)
-  else if (firstVisibleAt !== undefined) show(caption)
+  else if (report.ready) show(caption)
   animation = requestAnimationFrame(tick)
 }
 
@@ -373,6 +295,7 @@ function fail(error: unknown) {
   show('场景加载失败，请重试。')
 }
 
+// 每次换场景或引擎都开启一轮独立加载，取消上轮请求并重置对比采样。
 async function load() {
   release()
   resetPlayback()
@@ -392,38 +315,35 @@ async function load() {
   showSummary()
   frame = undefined
   loadingAt = performance.now()
-  firstVisibleAt = undefined
-  inspectionAt = loadingAt
-  firstDetailVisibleMs = undefined
-  pendingInteraction = undefined
-  interactionSamples = []
   resolutionScale = 1
   scaleCheckAt = loadingAt
   scaleIntervals = []
   scaleChanges = []
   lastTick = 0
-  resetFixedSamples()
+  report.reset(loadingAt)
   performance.setResourceTimingBufferSize(2000)
   show('正在加载场景…')
   try {
-    const adapter = engine === 'cesium' ? await import('./cesiumRenderer')
-      : engine === 'three' ? await import('./threeRenderer') : await import('./hybridRenderer')
+    const adapter = engine === 'cesium' ? await import('./rendering/cesium/cesiumRenderer')
+      : engine === 'three' ? await import('./rendering/three/threeRenderer') : await import('./rendering/hybridRenderer')
     request.signal.throwIfAborted()
     const created = await adapter.createRenderer(viewport, {
       example,
-      unbatched: unbatched.checked,
+      world: geographic(),
       delay: example === 'tour' && delay.checked,
       pressure: example === 'tour' && pressure.checked,
       hd: example === 'tour' && hd.checked,
       recording: query.get('record') === '1',
     }, request.signal)
+    // 动态导入和创建期间可能又切了场景，迟到的实例立即释放。
     if (request.signal.aborted) {
       created.dispose()
       return
     }
     renderer = created
-    renderer.dusk(example !== 'model' && dusk.checked)
-    renderer.reflection(example !== 'model' && supportsReflection() && reflection.checked)
+    renderer.nightLights?.(geographic() && nightLights.checked)
+    applyLighting()
+    renderer.reflection(supportsReflection() && reflection.checked)
     renderer.enhance?.(example === 'tour' && enhanced.checked)
     animation = requestAnimationFrame(tick)
   } catch (error) {
@@ -431,29 +351,26 @@ async function load() {
   }
 }
 
-for (const button of sceneButtons) {
-  button.addEventListener('click', () => {
-    const selected = button.dataset.example as Example
-    if (example === selected) return
-    setManual(false)
-    setWalking(false)
-    example = selected
-    if (example === 'tour') dusk.checked = true
-    configureScene()
-    void load()
-  })
-}
-
 for (const input of document.querySelectorAll<HTMLInputElement>('input[name="engine"]')) {
   input.checked = input.value === engine
   input.addEventListener('change', () => {
     engine = input.value as Engine
+    if (geographic()) {
+      const previous = pose
+      const selected = view.value
+      configureScene()
+      if (engine !== 'three' || (inCity(previous.position) && previous.position[2] <= 500)) {
+        pose = previous
+        if (selected === currentView) useCurrentView()
+        else view.value = selected
+      }
+    }
     void load()
   })
 }
 
 view.addEventListener('change', () => {
-  const selected = scenes[example].views[Number(view.value)]
+  const selected = views[Number(view.value)]
   if (!selected) return
   resetPlayback()
   setManual(false)
@@ -461,32 +378,61 @@ view.addEventListener('change', () => {
   evidence = undefined
   showSummary()
   pose = selected
-  inspectionAt = performance.now()
-  firstDetailVisibleMs = undefined
-  resetFixedSamples()
+  report.inspect()
 })
 
-dusk.addEventListener('change', () => {
-  renderer?.dusk(dusk.checked)
+function applyLighting() {
+  const minutes = skyTime.valueAsNumber
+  readout.value = [Math.floor(minutes / 60), minutes % 60].map(value =>
+    String(value).padStart(2, '0')).join(':')
+  skyTime.setAttribute('aria-valuetext', readout.value)
+  for (const preset of presets) preset.setAttribute('aria-pressed', String(preset.dataset.minute === skyTime.value))
+  if (geographic()) renderer?.dusk(minutes >= 1020 || minutes < 390, minutes)
+  else renderer?.dusk(dusk.checked)
+}
+
+function lightingChanged() {
+  applyLighting()
   evidence = undefined
   showSummary()
-  resetFixedSamples()
+  report.resetFixedSamples()
+}
+dusk.addEventListener('change', lightingChanged)
+nightLights.addEventListener('change', () => {
+  renderer?.nightLights?.(nightLights.checked)
+  lightingChanged()
 })
+skyTime.addEventListener('input', lightingChanged)
+for (const preset of presets) {
+  preset.addEventListener('click', () => {
+    skyTime.value = preset.dataset.minute!
+    lightingChanged()
+  })
+}
 reflection.addEventListener('change', () => {
   renderer?.reflection(reflection.checked)
   evidence = undefined
   showSummary()
-  resetFixedSamples()
+  report.resetFixedSamples()
 })
-unbatched.addEventListener('change', () => void load())
 enhanced.checked = query.get('enhanced') === '1'
 enhanced.addEventListener('change', () => {
   renderer?.enhance?.(enhanced.checked)
   evidence = undefined
   showSummary()
-  resetFixedSamples()
+  report.resetFixedSamples()
 })
 pressure.checked = query.get('pressure') === '1'
+world.addEventListener('change', () => {
+  setWalking(false)
+  configureScene()
+  void load()
+})
+panorama.checked = query.get('panorama') !== '0'
+panorama.addEventListener('change', () => {
+  evidence = undefined
+  showSummary()
+})
 pressure.addEventListener('change', () => {
   setWalking(false)
   configureScene()
@@ -503,9 +449,9 @@ adaptive.addEventListener('change', () => {
   renderer?.scale(1)
   evidence = undefined
   showSummary()
-  resetFixedSamples()
+  report.resetFixedSamples()
 })
-dusk.checked = requestedExample === 'tour' && query.get('daylight') !== '1'
+dusk.checked = example === 'tour' && query.get('daylight') !== '1'
 reflection.checked = query.get('reflection') === '1'
 delay.checked = query.get('delay') === '1'
 delay.addEventListener('change', () => void load())
@@ -521,23 +467,17 @@ play.addEventListener('click', () => {
   setWalking(false)
   evidence = undefined
   showSummary()
-  view.value = '0'
+  view.value = routeStops() === cityRoute ? '1' : '0'
   pose = routeStops()[0]
-  resetFixedSamples()
-  playback = {
-    startedAt: performance.now(),
-    samples: routeStops().slice(1).map(() => []),
-    content: new Set(),
-    peakTileBytes: { cesium: 0, three: 0, overlap: 0 },
-    transitions: [],
-    handoffs: [],
-    longFrames: [],
-  }
+  report.resetFixedSamples()
+  playback = startPlayback(routeStops())
   play.textContent = '停止回放'
   dusk.disabled = true
+  clock.disabled = true
   reflection.disabled = true
   enhanced.disabled = true
   pressure.disabled = true
+  panorama.disabled = true
   hd.disabled = true
 })
 manual.addEventListener('click', () => {
@@ -547,20 +487,21 @@ manual.addEventListener('click', () => {
     return
   }
   if (beginManual()) {
-    pose = enterWalk(pose)
+    pose = enterWalk(geographic() && (!inCity(pose.position) || pose.position[2] > 500) ? cityViews[3] : pose)
     setWalking(true)
     viewport.focus({ preventScroll: true })
   }
 })
 
+// 把输入事件计算出的相机姿态接回页面状态，供下一帧渲染。
 const navigation = bindManualNavigation(viewport, cameraControls, {
   start: beginManual,
   walking: () => walking,
-  extent: () => pressure.checked ? 2470 : 490,
+  extent: () => geographic() && engine !== 'three' && !walking ? worldExtent : pressure.checked ? 2470 : 490,
   getPose: () => pose,
   setPose(next) {
     if (next.position.some((value, index) => value !== pose.position[index]) || next.heading !== pose.heading || next.pitch !== pose.pitch) {
-      pendingInteraction ??= performance.now()
+      report.recordInteraction()
     }
     pose = next
   },
@@ -582,47 +523,20 @@ exportButton.addEventListener('click', () => {
   download(new Blob([data], { type: 'application/json' }), `harbor-${example}-${engine}.json`)
 })
 
-async function openDock() {
+const dock = bindDockScene(() => {
   release()
   resetPlayback()
   setManual(false)
   setWalking(false)
-  cityStudy.hidden = true
-  dockScene.hidden = false
-  dockContent.replaceChildren(dockInterface.content.cloneNode(true))
-  dockScene.focus({ preventScroll: true })
-  const request = new AbortController()
-  dockController = request
-  try {
-    const { mountDockMaterials } = await import('../dock-materials/main.js')
-    request.signal.throwIfAborted()
-    await mountDockMaterials(dockContent, request.signal)
-  } catch (error) {
-    if (request.signal.aborted) return
-    console.error(error)
-    element('#ltxt').textContent = '材质场景加载失败，请返回后重试。'
-    request.abort()
-  }
-}
-
-openDockButton.addEventListener('click', () => void openDock())
-closeDockButton.addEventListener('click', () => {
-  dockController?.abort()
-  dockController = undefined
-  dockContent.replaceChildren()
-  dockScene.hidden = true
-  cityStudy.hidden = false
-  openDockButton.focus({ preventScroll: true })
-  void load()
-})
+}, () => void load())
 
 addEventListener('pagehide', event => {
   if (!event.persisted) {
-    dockController?.abort()
+    dock.dispose()
     release()
   }
 })
 
 configureScene()
-if (requestedExample === 'dock') void openDock()
+if (requestedExample === 'dock') void dock.open()
 else void load()

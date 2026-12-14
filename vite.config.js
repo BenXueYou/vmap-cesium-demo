@@ -5,12 +5,29 @@ import cesium from "vite-plugin-cesium";
 import { cityCompareDelay } from "./tools/city-compare/viteDelay.js";
 // import { viteStaticCopy } from "vite-plugin-static-copy";
 
-// https://vite.dev/config/
+function delayCityLodFixture(server) {
+  server.middlewares.use((request, response, next) => {
+    const url = new URL(request.url, "http://localhost");
+    if (url.pathname !== "/city-lod/detail.gltf" || url.searchParams.get("delay") !== "3000") {
+      next();
+      return;
+    }
+
+    const timer = setTimeout(next, 3000);
+    response.once("close", () => clearTimeout(timer));
+  });
+}
+
 export default defineConfig({
   plugins: [
     vue(),
     cesium(),
     cityCompareDelay,
+    {
+      name: "city-lod-fixture",
+      configureServer: delayCityLodFixture,
+      configurePreviewServer: delayCityLodFixture,
+    },
   ],
   build: {
     rollupOptions: {

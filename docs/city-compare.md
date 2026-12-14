@@ -4,19 +4,34 @@
 
 | 场景 | 观察方式 |
 | --- | --- |
-| 街角材质 | 依次选正视、斜视和贴近，再切换引擎。到水洼机位比较干湿混凝土，开启 Three.js 水洼反射观察立面倒影。 |
-| 双街段模型 | 从共同边界机位检查窗框、立面压条和路缘。选择门洞侧壁、店招和路缘检查街面细节。勾选逐个绘制重复构件可切换导出方式。 |
-| 城市漫游 | 回放 25 秒共用路线，查看鸟瞰、下探、跨界、掉头、拉远和返场。勾选精模延迟可在 Vite 开发或预览服务上看到粗层保留过程。自由漫游支持鼠标拖动和键盘移动、转向与升降。 |
+| 城市漫游 | 回放 25 秒路线，从鸟瞰下探到雨后街角，跨界、掉头、拉远并返场。选择「水洼」机位可从街面开始自由漫游。回放前或自由漫游时可开启傍晚光照，Three.js 还可开启水洼反射。勾选精模延迟可观察粗层保留过程。手动操作会接管正在回放的相机。 |
+| 雨夜码头 · 六种材质 | 在同一页面进入 Three.js 码头场景。按数字键 0–6 切换全景和材质近景，用 WASD 或方向键移动。点击「返回港湾街」回到先前的机位。 |
+
+自由漫游时，左键直接拖动瓦片地图。相机沿地面平移，保留高度与朝向。右键或 Shift 拖动调整朝向和俯仰，滚轮沿视线拉近或拉远。画布获得焦点后，WASD 或方向键用于漫步和横移，Page Up / Page Down 用于升降，I/J/K/L 用于转向。触屏可单指拖动、双指缩放，也可用「相机移动」区前进、后退、平移和升降。切换引擎保留相机位置和朝向。
 
 ## 资产与设置
 
-资产版本为 `harbor-street-1`。几何、纹理图案和店招由 [Python 源文件](../tools/city-compare/export_city.py) 生成，未引入外部美术资产。店招使用 Pillow 内置字体。以 Python 3 和 Pillow 12.3.0 运行 `python tools/city-compare/export_city.py` 可重导出仓库中的 GLB、瓦片树和清单。
+当前资产版本为 `harbor-street-3`。几何、纹理图案和店招由 [Python 源文件](../tools/city-compare/export_city.py) 生成，未引入外部美术资产。店招使用 Pillow 内置字体。以 Python 3 和 Pillow 12.3.0 运行 `python tools/city-compare/export_city.py` 可重导出仓库中的 GLB、瓦片树和清单。
 
 - 场景采用米制东、北、上坐标，零高为路面，人行道高 0.15 米。两块 18 米宽的瓦片在东向 0 米相接。砖墙和混凝土分别以 1.05 米、2 米为平铺周期，UV 使用共同坐标。店招独立映射。砖墙和混凝土使用底色、法线、G 粗糙度和 B 金属度；金属店招外框和玻璃使用 PBR 因子。
-- 街角两端加载同一份 GLB。街段的 Three.js 分块与 Cesium 瓦片内容使用完全相同的 GLB 字节，粗层和城区背景也共用。材质和模型阶段检查静态精层，漫游阶段激活粗精替换。分块边界和原点见[资产清单](../public/city-compare/manifest.json)。
+- 街角两端加载同一份 GLB。街段的 Three.js 分块与 Cesium 瓦片内容使用完全相同的 GLB 字节，粗层和城区背景也共用。城市漫游使用粗精替换。分块边界和原点见[资产清单](../public/city-compare/manifest.json)。
 - 相机采用 48° 垂直视场角、0.08 米近裁面和 900 米远裁面。两端绘制分辨率采用 CSS 像素，关闭 MSAA、自动画质与动态阴影，背景和定向光方向一致。Three.js 使用半球光和无色调映射的 sRGB 输出。Cesium 关闭 HDR 和动态环境贴图，保留固定的图像光照系数。两端的环境照明和 PBR 着色有差异。
 - Cesium 用 3D Tiles 的视图选取和 `REPLACE`，细化阈值 16 像素。瓦片缓存目标 24 MiB，额外余量 24 MiB。Three.js 在距街段包围盒 43 米内发起两个细块请求，两块可用后替换粗层。离开 58 米后显示粗层，在范围外连续停留四秒后淘汰精块。城市背景常驻，资源记录可用于区分重新请求与实际传输。
-- Three.js 的水洼增强增加一个 512 × 256 平面反射目标。Cesium 侧提供同位置的 PBR 水洼，用于共同基线。真实瓦片可继续通过本地的 `/city-lod.html?street=<URL 编码后的配置地址>` 检查，前提是工作区包含既有 Cesium LOD 示例。新对照页使用随仓库提供的原创样例。
+- 港湾咖啡店的精细几何集中在西段的 6 米门面内，街角及双街段共用这段几何。铺装分缝、路缘和篦子由网格表现。橱窗采用半透明玻璃，橱窗后有柜台、货架和自发光灯具。傍晚设置调整环境和定向光，店内暖色来自材质自发光。
+- 咖啡店前的铺装使用连续的底色、法线和粗糙度纹理，湿度从排水口周围向外过渡，颗粒在较湿区域逐渐减弱。篦子和临街灯杆的金属度、粗糙度与氧化斑一起变化。
+- 两端都使用同一圆润轮廓的 PBR 水洼。Three.js 水洼反射使用 768 × 384 平面反射目标，带细微波纹，并在接近水平观察时增强倒影。Three.js 的傍晚设置也增加橱窗外的暖色光斑。真实瓦片可通过本地的 `/city-lod.html?street=<URL 编码后的配置地址>` 检查。
+
+## 雨后街角对照
+
+| 机位 | Cesium | Three.js |
+| --- | --- | --- |
+| 门口正视 | [截图](city-corner-evidence/cesium-street-corner-door.png) | [截图](city-corner-evidence/three-street-corner-door.png) |
+| 贴墙斜视 | [截图](city-corner-evidence/cesium-street-corner-window.png) | [截图](city-corner-evidence/three-street-corner-window.png) |
+| 沿路缘回望 | [截图](city-corner-evidence/cesium-street-corner-drain.png) | [截图](city-corner-evidence/three-street-corner-drain.png) |
+| 水洼 · 傍晚 | [基线](city-corner-evidence/cesium-street-corner-dusk.png) | [基线](city-corner-evidence/three-street-corner-dusk.png) · [开启反射](city-corner-evidence/three-street-corner-dusk-reflection.png) |
+| 双街段共同边界 | [截图](city-corner-evidence/cesium-model-seam.png) | [截图](city-corner-evidence/three-model-seam.png) |
+
+在构建预览中，两端均通过了机位和傍晚设置切换、资产加载失败后重试、双街段合批、手动漫游和精模延迟回放检查。延迟回放中两块精模均进入可见集合，采样未出现全场景无内容帧或粗精街段同帧。使用 Headless Chromium 与 SwiftShader，未重测新版资产在目标 GPU、真实图层及网络条件下的性能。[Cesium 延迟回放采样](city-corner-evidence/cesium-detail-delay.json) · [Three.js 延迟回放采样](city-corner-evidence/three-detail-delay.json)
 
 ## 复现测量
 
@@ -24,11 +39,14 @@
 
 在可导入 Playwright 的 Node.js 环境中，使用 `node tools/city-compare/verify.mjs views <输出目录>`、`node tools/city-compare/verify.mjs arrivals <输出目录>` 和 `node tools/city-compare/verify.mjs routes <输出目录>`。脚本默认访问 `http://127.0.0.1:4176`，可用 `CITY_BASE_URL` 改写。可选的 `CITY_PLAYWRIGHT_MODULE` 和 `CITY_CHROMIUM` 指向现有 Playwright 模块和 Chromium 可执行文件。单独复跑一个引擎可设 `CITY_ENGINE=cesium` 或 `CITY_ENGINE=three`，用 `route-followups` 仅复跑返场、录屏、弱网和精模延迟。
 
-- `views` 采集同机位截图、切换与自由移动证据，以及合批前后的固定机位数据。
+- `views` 采集城市漫游截图，检查光照、反射和自由移动。
+- `route-delay` 单跑双引擎的精模延迟路线，验证粗层保底、两块精层可见及粗精街段替换。
 - `arrivals` 每次从已显示的鸟瞰切到独立机位，采集门洞、店招和路缘的画面区域。用同引擎、同机位精层稳定画面作参考，从画面差异进入阈值且后续持续达标的首帧计时。每端的三项取最慢值。截图可复核所用细节。采样目标为 12 fps，JSON 记录实际帧间隔上界。
 - `routes` 每端运行三个独立冷缓存会话，每个会话完整预热后刷新测热缓存。同一实例再连续回放三次。用 Chromium 网络限速单跑 20 Mbps 下载和 80 ms 延迟，另测单精块响应延迟。每次留存 JSON，同路线录屏独立采集。
 
-## 2026-12-11 样例实测
+## 2026-12-11 初版样例实测
+
+以下截图、录屏和性能数据来自 `harbor-street-1`。
 
 使用 Windows 11、Ryzen 7 8745H、Playwright Headless Chromium 156.0.8078.4 和 SwiftShader 软件渲染。设备带 Radeon 780M，本轮没有使用其硬件加速。浏览器视口 1,280 × 900，绘制区 983 × 585。帧间隔由页面的 `requestAnimationFrame` 计时，系统显示器刷新率未用于判定。网络取本机 Vite 预览。热缓存刷新会触发条件请求，传输量以浏览器 Resource Timing 为准。
 

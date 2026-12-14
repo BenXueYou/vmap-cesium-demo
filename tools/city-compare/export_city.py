@@ -2,14 +2,16 @@
 
 import io
 import json
-import math
 import random
 import struct
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from city_layout import generate
+from gltf_writer import write_glb
+from materials import material_library, pavement_texture, sign_texture, texture, worn_metal_texture
+from tileset_writer import tile, write_tileset
 
 
 OUTPUT = Path(__file__).resolve().parents[2] / 'public' / 'city-compare'
@@ -31,11 +33,6 @@ FACES = [
 ]
 
 
-def smooth(value):
-    value = max(0, min(1, value))
-    return value * value * (3 - 2 * value)
-
-
 def rounded_outline(points):
     outline = []
     for index, start in enumerate(points):
@@ -46,162 +43,6 @@ def rounded_outline(points):
 
 
 PUDDLE = rounded_outline(rounded_outline(PUDDLE_CORNERS))
-
-
-def noise_layer(size, rng):
-    grid = [[rng.random() for _ in range(size)] for _ in range(size)]
-
-    def sample(u, v):
-        x, y = u * size, v * size
-        ix, iy = math.floor(x), math.floor(y)
-        tx, ty = smooth(x - ix), smooth(y - iy)
-        a, b = grid[iy % size], grid[(iy + 1) % size]
-        left, right = ix % size, (ix + 1) % size
-        return (a[left] * (1 - tx) + a[right] * tx) * (1 - ty) + (b[left] * (1 - tx) + b[right] * tx) * ty
-
-    return sample
-
-
-def pavement_texture():
-    width, height = 768, 448
-    left, south, right, north = PAVEMENT_BOUNDS
-    rng = random.Random(57)
-    stains, mottling, grains = [noise_layer(size, rng) for size in (11, 39, 126)]
-    base = Image.new('RGB', (width, height))
-    relief = Image.new('L', base.size)
-    surface = Image.new('RGB', base.size)
-    for y in range(height):
-        v = (y + 0.5) / height
-        world_y = north + (south - north) * v
-        for x in range(width):
-            u = (x + 0.5) / width
-            world_x = left + (right - left) * u
-            stain, patch, grain = stains(u, v), mottling(u, v), grains(u, v)
-            basin = math.hypot((world_x + 9.60) / 1.42, (world_y + 3.14) / 0.63)
-            wet = smooth((1.44 - basin + 0.54 * (stain - 0.5) + 0.3 * (patch - 0.5)) / 0.56)
-            grit = rng.uniform(-5, 5)
-            tone = 137 + 20 * (stain - 0.5) + 20 * (patch - 0.5) + 32 * (grain - 0.5) + grit
-            base.putpixel((x, y), tuple(round((tone + tint) * (1 - 0.42 * wet)) for tint in (7, 0, -12)))
-            relief.putpixel((x, y), round(128 + (37 * (grain - 0.5) + grit) * (1 - 0.62 * wet)))
-            surface.putpixel((x, y), (255, round(219 - 158 * wet + 25 * (patch - 0.5)), 0))
-    return base, normal_map(relief), surface
-
-
-def worn_metal_texture():
-    size = 256
-    rng = random.Random(82)
-    clouds, chips = noise_layer(8, rng), noise_layer(62, rng)
-    base = Image.new('RGB', (size, size))
-    relief = Image.new('L', base.size)
-    surface = Image.new('RGB', base.size)
-    for y in range(size):
-        for x in range(size):
-            u, v = x / size, y / size
-            cloud, chip = clouds(u, v), chips(u, v)
-            rust = smooth((cloud + chip * 0.38 - 0.69) / 0.31)
-            scratch = 12 if (x + y // 8) % 53 == 0 and chip > 0.36 else 0
-            base.putpixel((x, y), tuple(round(clean * (1 - rust) + worn * rust + scratch)
-                                        for clean, worn in zip((84, 91, 89), (134, 71, 39))))
-            relief.putpixel((x, y), round(118 + chip * 45 * rust + scratch))
-            surface.putpixel((x, y), (255, round(88 + rust * 144), round(205 * (1 - rust))))
-    return base, normal_map(relief), surface
-
-
-def normal_map(height):
-    width, rows = height.size
-    normals = Image.new('RGB', height.size)
-    for y in range(rows):
-        for x in range(width):
-            horizontal = (height.getpixel(((x - 1) % width, y)) - height.getpixel(((x + 1) % width, y))) / 255
-            vertical = (height.getpixel((x, (y - 1) % rows)) - height.getpixel((x, (y + 1) % rows))) / 255
-            length = math.sqrt(1 + horizontal ** 2 + vertical ** 2)
-            normals.putpixel((x, y), tuple(round(127.5 * (1 + value / length))
-                                           for value in (horizontal, vertical, 1)))
-    return normals
-
-
-def texture(kind):
-    size = 256
-    rng = random.Random(61)
-    base = Image.new('RGB', (size, size))
-    height = Image.new('L', base.size)
-    palette = [(154, 85, 65), (172, 101, 77), (145, 78, 60), (187, 111, 84)]
-    for y in range(size):
-        for x in range(size):
-            grain = rng.randrange(-8, 9)
-            if kind == 'brick':
-                row = y // 32
-                column = (x + row % 2 * 64) % 256
-                joint = min(column % 128, y % 32) < 4
-                tone = (174, 151, 133) if joint else palette[(row * 3 + column // 128) % 4]
-                relief = 65 if joint else 183
-            else:
-                broad = round(5 * math.sin(x * math.tau / size) * math.cos(y * math.tau / size))
-                fleck = rng.choice((0, 0, 0, 0, -18, 9))
-                tone = tuple(channel + broad + fleck for channel in (144, 137, 125))
-                relief = 132 + fleck
-            base.putpixel((x, y), tuple(channel + grain for channel in tone))
-            height.putpixel((x, y), relief + grain)
-    surface = Image.new('RGB', base.size)
-    for y in range(size):
-        for x in range(size):
-            surface.putpixel((x, y), (255, min(255, 204 + height.getpixel((x, y)) // 5), 0))
-    return base, normal_map(height), surface
-
-
-def sign_texture():
-    image = Image.new('RGB', (768, 256), '#183a38')
-    drawing = ImageDraw.Draw(image)
-    drawing.rectangle((12, 12, 755, 243), outline='#ddba79', width=5)
-    drawing.text((384, 100), 'HARBOR', fill='#fff1d4', font=ImageFont.load_default(111), anchor='mm')
-    drawing.text((384, 192), 'COFFEE  /  01', fill='#ddba79', font=ImageFont.load_default(44), anchor='mm')
-    return image
-
-
-def material(color, metal=0, rough=0.8):
-    return {'pbrMetallicRoughness': {'baseColorFactor': [*color, 1],
-                                     'metallicFactor': metal, 'roughnessFactor': rough}}
-
-
-def material_library():
-    specs = {
-        'brick': material((1, 1, 1)),
-        'concrete': material((1, 1, 1)),
-        'pavement': material((1, 1, 1), rough=1),
-        'worn-metal': material((1, 1, 1), metal=1, rough=1),
-        'glass': material((0.038, 0.14, 0.19), 0.38, 0.26),
-        'metal': material((0.69, 0.44, 0.15), 0.7, 0.32),
-        'sign': material((1, 1, 1), 0.08, 0.58),
-        'trim': material((0.47, 0.38, 0.25)),
-        'roof': material((0.15, 0.17, 0.16)),
-        'road': material((0.12, 0.14, 0.14)),
-        'harbor-water': material((0.045, 0.115, 0.15), rough=0.26),
-        'greenery': material((0.10, 0.21, 0.15)),
-        'soil': material((0.19, 0.15, 0.11)),
-        'line': material((0.85, 0.66, 0.28)),
-        'paint': material((0.27, 0.40, 0.39)),
-        'puddle': material((0.031, 0.046, 0.046), rough=0.09),
-        'mortar': material((0.21, 0.20, 0.17)),
-        'stone': material((0.59, 0.52, 0.43)),
-        'iron': material((0.075, 0.083, 0.083), 0.65, 0.46),
-        'joinery': material((0.06, 0.17, 0.14), 0.1, 0.48),
-        'oak': {**material((0.48, 0.28, 0.12)), 'emissiveFactor': [0.055, 0.021, 0.007]},
-        'plaster': {**material((0.57, 0.43, 0.28)), 'emissiveFactor': [0.083, 0.037, 0.012]},
-        'enamel': material((0.85, 0.79, 0.63), rough=0.42),
-        'lamp': {**material((1, 0.72, 0.35)), 'emissiveFactor': [0.85, 0.43, 0.16]},
-        'shop-glass': {
-            **material((0.30, 0.49, 0.52), metal=0.14, rough=0.18),
-            'alphaMode': 'BLEND',
-        },
-    }
-    specs['shop-glass']['pbrMetallicRoughness']['baseColorFactor'][3] = 0.19
-    for name, base in [('brick', 0), ('concrete', 3), ('pavement', 7), ('worn-metal', 10)]:
-        pbr = specs[name]['pbrMetallicRoughness']
-        pbr['baseColorTexture'] = {'index': base}
-        pbr['metallicRoughnessTexture'] = {'index': base + 2}
-        specs[name]['normalTexture'] = {'index': base + 1, 'scale': 0.7}
-    specs['sign']['pbrMetallicRoughness']['baseColorTexture'] = {'index': 6}
-    return specs
 
 
 def box(name, x, y, z, width, depth, height, repeat=False):
@@ -415,12 +256,11 @@ def face_data(name, bounds, face):
     return positions, normals, uv
 
 
-def export_glb(filename, parts, images, unbatched=False):
+def export_glb(filename, parts, images):
     library = material_library()
     groups = defaultdict(list)
-    for index, (name, bounds, repeated) in enumerate(parts):
-        key = (name, index if repeated and unbatched else -1)
-        groups[key].append(bounds)
+    for name, bounds, _repeated in parts:
+        groups[(name, -1)].append(bounds)
     blob = bytearray()
     document = {'asset': {'version': '2.0', 'generator': 'Harbor Street'},
                 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0}],
@@ -497,32 +337,11 @@ def export_glb(filename, parts, images, unbatched=False):
         del document['images'], document['textures']
     blob.extend(b'\x00' * (-len(blob) % 4))
     document['buffers'] = [{'byteLength': len(blob)}]
-    header = json.dumps(document, separators=(',', ':')).encode()
-    header += b' ' * (-len(header) % 4)
-    data = (struct.pack('<4sII', b'glTF', 2, 28 + len(header) + len(blob))
-            + struct.pack('<I4s', len(header), b'JSON') + header
-            + struct.pack('<I4s', len(blob), b'BIN\x00') + blob)
-    (OUTPUT / filename).write_bytes(data)
-
-
-def tile(bounds, error, filename=None, children=(), refine=None):
-    x, y, z, east, north, up = bounds
-    center = [(x + east) / 2, (y + north) / 2, (z + up) / 2]
-    a, b, c = (center[0] - x, center[1] - y, center[2] - z)
-    result = {'boundingVolume': {'box': [*center, a, 0, 0, 0, b, 0, 0, 0, c]},
-              'geometricError': error}
-    if filename:
-        result['content'] = {'uri': filename}
-    if children:
-        result['children'] = list(children)
-    if refine:
-        result['refine'] = refine
-    return result
+    write_glb(OUTPUT / filename, document, blob)
 
 
 def tileset(filename, root):
-    output = {'asset': {'version': '1.1'}, 'geometricError': 120, 'root': {**root, 'transform': ENU_TO_ECEF}}
-    (OUTPUT / filename).write_text(json.dumps(output, indent=2) + '\n', encoding='utf-8')
+    write_tileset(OUTPUT / filename, root, ENU_TO_ECEF)
 
 
 def build_city_block(index, east, north, variant=0):
@@ -557,47 +376,25 @@ def street_branch(detail_delay, suffix=''):
 
 
 def export_study():
+    city = generate(OUTPUT, tile)
     blocks = [(-500, -500), (0, -500), (-500, 0), (0, 0)]
-    forest = []
-    for index, (east, north) in enumerate(blocks):
-        filename = f'city-block-{index}.glb'
-        parts = build_city_block(index, east, north)
-        if index == 3:
-            parts.extend([
-                box('stone', 120, 105, 0, 20, 20, 60),
-                box('glass', 127, 110, 60, 6, 9, 10),
-                box('metal', 129.7, 114.2, 70, 0.6, 0.6, 9),
-            ])
-        export_glb(filename, parts, [])
-        forest.append(tile((east, north, -0.65, east + 500, north + 500, 79), 0, filename))
-
     def overview(parts):
         return [part for part in parts if part[0] != 'roof' or part[1][5] - part[1][2] > 1]
 
-    skyline = [part for index, (east, north) in enumerate(blocks)
-               for part in overview(build_city_block(index, east, north))]
-    skyline.extend((('stone' if name == 'concrete' else name), bounds, repeated)
-                   for name, bounds, repeated in district())
-    skyline.append(box('stone', 120, 105, 0, 20, 20, 70))
-    export_glb('city-overview.glb', skyline, [])
     sign_texture().save(OUTPUT / 'storefront-sign.png', optimize=True)
     for variant in (1, 2):
         suburb_skyline = []
         for index, (east, north) in enumerate(blocks):
             parts = build_city_block(index, east, north, variant)
-            export_glb(f'pressure-block-{variant}-{index}.glb', parts, [])
             suburb_skyline.extend(overview(parts))
         suburb_skyline.extend((('stone' if name == 'concrete' else name), bounds, repeated)
                               for name, bounds, repeated in district())
         export_glb(f'pressure-overview-{variant}.glb', suburb_skyline, [])
-    landscape = tile((-500, -500, -0.65, 500, 500, 79), 2, 'city-overview.glb', children=[
-        *forest, tile((-122, -104, -0.55, 122, 152, 43), 0, 'district.glb'),
-    ], refine='REPLACE')
     for delayed in (False, True):
         suffix = '-delayed' if delayed else ''
         center = street_branch(delayed)
-        tileset(f'city{suffix}.json', tile((-500, -500, -0.65, 500, 500, 79), 120,
-                                          children=[landscape, center], refine='ADD'))
+        tileset(f'city{suffix}.json', tile((-510, -500, -1, 550, 500, 96), 130,
+                                          children=[city, center], refine='ADD'))
         suburbs = []
         for row in range(-2, 3):
             for column in range(-2, 3):
@@ -606,23 +403,18 @@ def export_study():
                 offset = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, column * 1000, row * 1000, 0, 1]
                 district_id = f'{column}-{row}'
                 variant = 1 + (row + column) % 2
-                backdrop = [{**block, 'content': {'uri': f'pressure-block-{variant}-{index}.glb'}}
-                            for index, block in enumerate(forest)]
-                neighborhood = tile((-500, -500, -0.65, 500, 500, 79), 2,
-                                    f'pressure-overview-{variant}.glb', [*backdrop, {
-                                        **landscape['children'][-1], 'content': {'uri': f'district.glb?block={district_id}'},
-                                    }], 'REPLACE')
-                suburbs.append({**tile((-500, -500, -0.65, 500, 500, 79), 45,
-                                       children=[neighborhood, street_branch(False, f'block={district_id}')],
+                local_city = tile((-510, -500, -1, 550, 500, 96), 5, f'pressure-overview-{variant}.glb', [city], 'REPLACE')
+                suburbs.append({**tile((-510, -500, -1, 550, 500, 96), 130,
+                                       children=[local_city, street_branch(False, f'block={district_id}')],
                                        refine='ADD'), 'transform': offset})
-        tileset(f'pressure{suffix}.json', tile((-2500, -2500, -0.65, 2500, 2500, 79), 240,
-                                               children=[landscape, center, *suburbs], refine='ADD'))
+        tileset(f'pressure{suffix}.json', tile((-2510, -2500, -1, 2550, 2500, 96), 240,
+                                               children=[city, center, *suburbs], refine='ADD'))
 
 
 def export():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     pixels = [*texture('brick'), *texture('concrete'), sign_texture(),
-              *pavement_texture(), *worn_metal_texture()]
+              *pavement_texture(PAVEMENT_BOUNDS), *worn_metal_texture()]
     images = []
     for image in pixels:
         buffer = io.BytesIO()
@@ -631,30 +423,11 @@ def export():
 
     west, east = street(-18, 0, True), street(0, 18, True)
     coarse = street(-18, 18, False)
-    export_glb('corner.glb', street(-18, -6, True), images)
     export_glb('west.glb', west, images)
     export_glb('east.glb', east, images)
-    export_glb('west-unbatched.glb', west, images, unbatched=True)
-    export_glb('east-unbatched.glb', east, images, unbatched=True)
     export_glb('coarse.glb', coarse, images)
-    export_glb('district.glb', district(), images)
 
     street_bounds = (-18, -12.2, -0.2, 18, 12.2, 10)
-    district_bounds = (-122, -104, -0.55, 122, 152, 43)
-    for suffix in ('', '-unbatched'):
-        details = [tile((x, -12.2, -0.2, y, 12.2, 10), 0, name + suffix + '.glb')
-                   for x, y, name in [(-18, 0, 'west'), (0, 18, 'east')]]
-        tileset('model' + suffix + '.json', tile(street_bounds, 8, children=details, refine='ADD'))
-        if not suffix:
-            branch = tile(street_bounds, 1.15, 'coarse.glb', details, 'REPLACE')
-            tileset('tour.json', tile(district_bounds, 120, children=[
-                tile(district_bounds, 0, 'district.glb'), branch,
-            ], refine='ADD'))
-            for detail in details:
-                detail['content']['uri'] += '?detailDelay=3000'
-            tileset('tour-delayed.json', tile(district_bounds, 120, children=[
-                tile(district_bounds, 0, 'district.glb'), branch,
-            ], refine='ADD'))
     (OUTPUT / 'manifest.json').write_text(json.dumps({
         'version': 'harbor-street-3',
         'origin': ORIGIN,

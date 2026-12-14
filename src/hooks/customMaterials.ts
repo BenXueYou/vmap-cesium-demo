@@ -295,6 +295,54 @@ czm_material czm_getMaterial(czm_materialInput materialInput)
     translucent: true,
   });
 
+  // 流光航线（无箭头，沿航线方向流动）
+  ensure("FlowLineMaterial", {
+    fabric: {
+      type: "FlowLineMaterial",
+      uniforms: {
+        color: new Cesium.Color(0.2, 1.0, 0.35, 0.95),
+        time: 0.0,
+        speed: 1.3,
+        repeat: 9.0,
+        trailLength: 0.34,
+        glowPower: 0.32,
+        distanceScale: 120000.0,
+        repeatFactorClamp: new Cesium.Cartesian2(0.12, 7.0),
+      },
+      source: `
+czm_material czm_getMaterial(czm_materialInput materialInput)
+{
+  czm_material material = czm_getDefaultMaterial(materialInput);
+  vec2 st = materialInput.st;
+
+  // Distance-adaptive repeat: keep visual direction readable while zooming
+  float dist = length(materialInput.positionToEyeEC);
+  float repeatFactor = clamp(distanceScale / max(dist, 1.0), repeatFactorClamp.x, repeatFactorClamp.y);
+  float effectiveRepeat = max(1e-6, repeat * repeatFactor);
+
+  // Head moves in +s direction, which matches polyline direction
+  float x = fract(st.s * effectiveRepeat - time * speed);
+  float body = smoothstep(0.0, 0.04, x) * (1.0 - smoothstep(trailLength, trailLength + 0.08, x));
+
+  // Width profile + soft glow
+  float center = max(0.0, 1.0 - abs(st.t - 0.5) * 2.0);
+  float core = pow(center, 2.2);
+  float halo = pow(center, 0.75) * glowPower;
+
+  float baseAlpha = 0.16 * center;
+  float flowAlpha = body * (0.95 * core + halo);
+  float alpha = color.a * clamp(baseAlpha + flowAlpha, 0.0, 1.0);
+
+  vec3 rgb = color.rgb * (1.0 + 0.55 * body + 0.25 * halo);
+  material.diffuse = rgb;
+  material.alpha = alpha;
+  return material;
+}
+`,
+    },
+    translucent: true,
+  });
+
   registered = true;
 }
 
@@ -529,6 +577,52 @@ export class CustomFlightLineMaterialProperty extends BaseCustomMaterialProperty
   }
 }
 
+export class FlowLineMaterialProperty extends BaseCustomMaterialProperty {
+  private readonly color: Cesium.Color;
+  private readonly speed: number;
+  private readonly repeat: number;
+  private readonly trailLength: number;
+  private readonly glowPower: number;
+  private readonly distanceScale: number;
+  private readonly repeatFactorClamp: Cesium.Cartesian2;
+
+  constructor(options?: {
+    color?: Cesium.Color;
+    speed?: number;
+    repeat?: number;
+    trailLength?: number;
+    glowPower?: number;
+    distanceScale?: number;
+    repeatFactorClamp?: Cesium.Cartesian2;
+  }) {
+    super();
+    this.color = options?.color ?? new Cesium.Color(0.2, 1.0, 0.35, 0.95);
+    this.speed = options?.speed ?? 1.3;
+    this.repeat = options?.repeat ?? 9.0;
+    this.trailLength = options?.trailLength ?? 0.34;
+    this.glowPower = options?.glowPower ?? 0.32;
+    this.distanceScale = options?.distanceScale ?? 120000.0;
+    this.repeatFactorClamp = options?.repeatFactorClamp ?? new Cesium.Cartesian2(0.12, 7.0);
+  }
+
+  getType(): string {
+    return "FlowLineMaterial";
+  }
+
+  getValue(time: Cesium.JulianDate, result?: MaterialValue): MaterialValue {
+    const out = result ?? {};
+    out.color = this.color;
+    out.speed = this.speed;
+    out.repeat = this.repeat;
+    out.trailLength = this.trailLength;
+    out.glowPower = this.glowPower;
+    out.distanceScale = this.distanceScale;
+    out.repeatFactorClamp = this.repeatFactorClamp;
+    out.time = Cesium.JulianDate.secondsDifference(time, this.startTime);
+    return out;
+  }
+}
+
 export function createCustomPulseMaterial(options?: {
   color?: Cesium.Color;
   speed?: number;
@@ -628,6 +722,28 @@ export function createCustomFlightLineMaterial(options?: {
   material.uniforms.reverse = options?.reverse ? 1.0 : 0.0;
   material.uniforms.distanceScale = options?.distanceScale ?? 100000.0;
   material.uniforms.repeatFactorClamp = options?.repeatFactorClamp ?? new Cesium.Cartesian2(0.05, 6.0);
+  material.uniforms.time = 0.0;
+  return material;
+}
+
+export function createFlowLineMaterial(options?: {
+  color?: Cesium.Color;
+  speed?: number;
+  repeat?: number;
+  trailLength?: number;
+  glowPower?: number;
+  distanceScale?: number;
+  repeatFactorClamp?: Cesium.Cartesian2;
+}): Cesium.Material {
+  registerCustomMaterials();
+  const material = Cesium.Material.fromType("FlowLineMaterial");
+  material.uniforms.color = options?.color ?? new Cesium.Color(0.2, 1.0, 0.35, 0.95);
+  material.uniforms.speed = options?.speed ?? 1.3;
+  material.uniforms.repeat = options?.repeat ?? 9.0;
+  material.uniforms.trailLength = options?.trailLength ?? 0.34;
+  material.uniforms.glowPower = options?.glowPower ?? 0.32;
+  material.uniforms.distanceScale = options?.distanceScale ?? 120000.0;
+  material.uniforms.repeatFactorClamp = options?.repeatFactorClamp ?? new Cesium.Cartesian2(0.12, 7.0);
   material.uniforms.time = 0.0;
   return material;
 }
