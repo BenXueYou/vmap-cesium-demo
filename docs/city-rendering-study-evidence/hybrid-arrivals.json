@@ -1,0 +1,80 @@
+{
+  "cold": [
+    {
+      "label": "门洞侧壁",
+      "region": [
+        0.13,
+        0.09,
+        0.58,
+        0.78
+      ],
+      "clearMs": 696,
+      "frames": 45,
+      "frameGapMs": 329
+    },
+    {
+      "label": "店招",
+      "region": [
+        0.24,
+        0.33,
+        0.53,
+        0.35
+      ],
+      "clearMs": 265,
+      "frames": 49,
+      "frameGapMs": 102
+    },
+    {
+      "label": "路缘",
+      "region": [
+        0.33,
+        0.4,
+        0.61,
+        0.53
+      ],
+      "clearMs": 269,
+      "frames": 49,
+      "frameGapMs": 104
+    }
+  ],
+  "warm": [
+    {
+      "label": "门洞侧壁",
+      "region": [
+        0.13,
+        0.09,
+        0.58,
+        0.78
+      ],
+      "clearMs": 332,
+      "frames": 49,
+      "frameGapMs": 96
+    },
+    {
+      "label": "店招",
+      "region": [
+        0.24,
+        0.33,
+        0.53,
+        0.35
+      ],
+      "clearMs": 253,
+      "frames": 49,
+      "frameGapMs": 94
+    },
+    {
+      "label": "路缘",
+      "region": [
+        0.33,
+        0.4,
+        0.61,
+        0.53
+      ],
+      "clearMs": 340,
+      "frames": 49,
+      "frameGapMs": 102
+    }
+  ],
+  "coldWorstMs": 696,
+  "warmWorstMs": 340
+}

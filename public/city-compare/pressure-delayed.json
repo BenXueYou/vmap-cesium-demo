@@ -1,0 +1,6106 @@
+{
+  "asset": {
+    "version": "1.1"
+  },
+  "geometricError": 120,
+  "root": {
+    "boundingVolume": {
+      "box": [
+        0.0,
+        0.0,
+        39.175,
+        2500.0,
+        0,
+        0,
+        0,
+        2500.0,
+        0,
+        0,
+        0,
+        39.824999999999996
+      ]
+    },
+    "geometricError": 240,
+    "children": [
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 2,
+        "content": {
+          "uri": "city-overview.glb"
+        },
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                -250.0,
+                -250.0,
+                39.175,
+                250.0,
+                0,
+                0,
+                0,
+                250.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 0,
+            "content": {
+              "uri": "city-block-0.glb"
+            }
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                250.0,
+                -250.0,
+                39.175,
+                250.0,
+                0,
+                0,
+                0,
+                250.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 0,
+            "content": {
+              "uri": "city-block-1.glb"
+            }
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                -250.0,
+                250.0,
+                39.175,
+                250.0,
+                0,
+                0,
+                0,
+                250.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 0,
+            "content": {
+              "uri": "city-block-2.glb"
+            }
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                250.0,
+                250.0,
+                39.175,
+                250.0,
+                0,
+                0,
+                0,
+                250.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 0,
+            "content": {
+              "uri": "city-block-3.glb"
+            }
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                24.0,
+                21.225,
+                122.0,
+                0,
+                0,
+                0,
+                128.0,
+                0,
+                0,
+                0,
+                21.775000000000002
+              ]
+            },
+            "geometricError": 0,
+            "content": {
+              "uri": "district.glb"
+            }
+          }
+        ],
+        "refine": "REPLACE"
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            4.9,
+            18.0,
+            0,
+            0,
+            0,
+            12.2,
+            0,
+            0,
+            0,
+            5.1000000000000005
+          ]
+        },
+        "geometricError": 1.15,
+        "content": {
+          "uri": "coarse.glb"
+        },
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                -9.0,
+                0.0,
+                4.9,
+                9.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 0,
+            "content": {
+              "uri": "west.glb?detailDelay=3000"
+            }
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                9.0,
+                0.0,
+                4.9,
+                9.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 0,
+            "content": {
+              "uri": "east.glb?detailDelay=3000"
+            }
+          }
+        ],
+        "refine": "REPLACE"
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=-2--2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=-2--2"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=-2--2"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=-2--2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -2000,
+          -2000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=-1--2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=-1--2"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=-1--2"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=-1--2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1000,
+          -2000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=0--2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=0--2"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=0--2"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=0--2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -2000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=1--2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=1--2"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=1--2"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=1--2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1000,
+          -2000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=2--2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=2--2"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=2--2"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=2--2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2000,
+          -2000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=-2--1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=-2--1"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=-2--1"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=-2--1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -2000,
+          -1000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=-1--1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=-1--1"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=-1--1"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=-1--1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1000,
+          -1000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=0--1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=0--1"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=0--1"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=0--1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=1--1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=1--1"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=1--1"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=1--1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1000,
+          -1000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=2--1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=2--1"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=2--1"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=2--1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2000,
+          -1000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=-2-0"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=-2-0"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=-2-0"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=-2-0"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -2000,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=-1-0"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=-1-0"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=-1-0"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=-1-0"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1000,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=1-0"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=1-0"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=1-0"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=1-0"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1000,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=2-0"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=2-0"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=2-0"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=2-0"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2000,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=-2-1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=-2-1"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=-2-1"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=-2-1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -2000,
+          1000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=-1-1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=-1-1"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=-1-1"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=-1-1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1000,
+          1000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=0-1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=0-1"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=0-1"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=0-1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=1-1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=1-1"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=1-1"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=1-1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1000,
+          1000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=2-1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=2-1"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=2-1"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=2-1"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2000,
+          1000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=-2-2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=-2-2"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=-2-2"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=-2-2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -2000,
+          2000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=-1-2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=-1-2"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=-1-2"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=-1-2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1000,
+          2000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=0-2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=0-2"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=0-2"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=0-2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-2.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-2-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=1-2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=1-2"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=1-2"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=1-2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1000,
+          2000,
+          0,
+          1
+        ]
+      },
+      {
+        "boundingVolume": {
+          "box": [
+            0.0,
+            0.0,
+            39.175,
+            500.0,
+            0,
+            0,
+            0,
+            500.0,
+            0,
+            0,
+            0,
+            39.824999999999996
+          ]
+        },
+        "geometricError": 45,
+        "children": [
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                39.175,
+                500.0,
+                0,
+                0,
+                0,
+                500.0,
+                0,
+                0,
+                0,
+                39.824999999999996
+              ]
+            },
+            "geometricError": 2,
+            "content": {
+              "uri": "pressure-overview-1.glb"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-0.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    -250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-1.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    -250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-2.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    250.0,
+                    250.0,
+                    39.175,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    250.0,
+                    0,
+                    0,
+                    0,
+                    39.824999999999996
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "pressure-block-1-3.glb"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    0.0,
+                    24.0,
+                    21.225,
+                    122.0,
+                    0,
+                    0,
+                    0,
+                    128.0,
+                    0,
+                    0,
+                    0,
+                    21.775000000000002
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "district.glb?block=2-2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          },
+          {
+            "boundingVolume": {
+              "box": [
+                0.0,
+                0.0,
+                4.9,
+                18.0,
+                0,
+                0,
+                0,
+                12.2,
+                0,
+                0,
+                0,
+                5.1000000000000005
+              ]
+            },
+            "geometricError": 1.15,
+            "content": {
+              "uri": "coarse.glb?block=2-2"
+            },
+            "children": [
+              {
+                "boundingVolume": {
+                  "box": [
+                    -9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "west.glb?block=2-2"
+                }
+              },
+              {
+                "boundingVolume": {
+                  "box": [
+                    9.0,
+                    0.0,
+                    4.9,
+                    9.0,
+                    0,
+                    0,
+                    0,
+                    12.2,
+                    0,
+                    0,
+                    0,
+                    5.1000000000000005
+                  ]
+                },
+                "geometricError": 0,
+                "content": {
+                  "uri": "east.glb?block=2-2"
+                }
+              }
+            ],
+            "refine": "REPLACE"
+          }
+        ],
+        "refine": "ADD",
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2000,
+          2000,
+          0,
+          1
+        ]
+      }
+    ],
+    "refine": "ADD",
+    "transform": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      6378137,
+      0,
+      0,
+      1
+    ]
+  }
+}

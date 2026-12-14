@@ -11,6 +11,7 @@ export function summarizeFrames(samples: readonly FrameSample[]) {
   const calls = samples.map(sample =>
     sample.calls).sort((a, b) =>
     a - b)
+  const elapsed = intervals.reduce((sum, interval) => sum + interval, 0)
 
   function percentile(values: number[], fraction: number) {
     const value = values[Math.ceil(values.length * fraction) - 1]
@@ -18,6 +19,7 @@ export function summarizeFrames(samples: readonly FrameSample[]) {
   }
   return {
     frames: samples.length,
+    averageFps: elapsed ? Math.round(samples.length * 100000 / elapsed) / 100 : null,
     p95Ms: percentile(intervals, 0.95),
     p99Ms: percentile(intervals, 0.99),
     over100Ms: intervals.filter(interval =>

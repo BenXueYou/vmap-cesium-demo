@@ -1,12 +1,20 @@
 import type { Pose } from './route'
 
 export type Example = 'material' | 'model' | 'tour'
-export type Engine = 'cesium' | 'three'
+export type Engine = 'cesium' | 'three' | 'hybrid'
+
+export const streetLighting = {
+  daylight: { background: '#b0c4c8', sun: '#ffffff', intensity: 2 },
+  dusk: { background: '#5b7088', sun: '#b8c9ff', intensity: 0.55 },
+}
 
 export interface Settings {
   example: Example
   unbatched: boolean
   delay: boolean
+  pressure?: boolean
+  hd?: boolean
+  recording?: boolean
 }
 
 export interface Frame {
@@ -14,13 +22,29 @@ export interface Frame {
   failures: string[]
   drawCalls: number
   memory: { bytes: number; scope: string } | null
+  handoff?: {
+    engine: Exclude<Engine, 'hybrid'>
+    transitions: number
+    ms: number | null
+    preloadingMs: number | null
+    overlapping: boolean
+    cesiumBytes: number | null
+    threeBytes: number | null
+  }
 }
 
 export interface CityRenderer {
   canvas: HTMLCanvasElement
   draw: (pose: Pose) => Frame
+  dusk: (active: boolean) => void
   reflection: (active: boolean) => void
+  enhance?: (active: boolean) => void
+  scale: (value: number) => void
   dispose: () => void
+}
+
+export function tourTiles(settings: Settings) {
+  return asset(`${settings.pressure ? 'pressure' : 'city'}${settings.delay ? '-delayed' : ''}.json`)
 }
 
 export function asset(filename: string, delayed = false): string {

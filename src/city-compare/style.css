@@ -51,6 +51,11 @@ input { accent-color: var(--ink); }
 .option { display: flex; align-items: center; gap: 7px; margin: 14px 0 6px; font-size: .88rem; }
 .study-controls select, .study-controls button { width: 100%; }
 .study-controls button + button { margin-top: 6px; }
+.camera-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin: 12px 0 0; padding: 8px; border: 1px solid var(--rule); }
+.camera-controls legend { padding: 0 4px; color: var(--muted); font-size: .82rem; }
+.camera-controls button { margin: 0; padding: 5px 3px; font-size: .82rem; white-space: nowrap; }
+.camera-controls button + button { margin-top: 0; }
+#manual-help { margin: 10px 0; }
 
 button, select {
   min-height: 34px;
@@ -77,8 +82,10 @@ button:disabled { opacity: .55; }
   background: #b0c4c8;
 }
 #viewport canvas { display: block; width: 100%; height: 100%; }
-#viewport[data-manual="true"] { cursor: grab; touch-action: none; }
-#viewport[data-manual="true"]:active { cursor: grabbing; }
+#viewport .render-layer { position: absolute; inset: 0; }
+#viewport[data-hd="true"] { width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+#viewport[data-navigation="true"] { cursor: grab; touch-action: none; }
+#viewport[data-navigation="true"]:active { cursor: grabbing; }
 .stage-caption { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 9px 12px; }
 .stage-caption output { font-size: .85rem; }
 .stage-actions { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -94,6 +101,7 @@ td, th { text-align: left; border-bottom: 1px solid var(--rule); padding: 7px; }
   .masthead { padding-top: 15px; gap: 10px; }
   .study-layout { grid-template-columns: 1fr; margin-top: 12px; gap: 10px; }
   .scene-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #open-dock { grid-column: 1 / -1; }
   .scene-nav button { border-left: 0; border-bottom: 3px solid var(--rule); padding: 8px; text-align: center; }
   .scene-nav button[aria-pressed="true"] { border-bottom-color: var(--ink); }
   .study-controls { padding: 10px; }

@@ -1,0 +1,822 @@
+{
+  "assetVersion": "harbor-street-3",
+  "engine": "hybrid",
+  "example": "tour",
+  "unbatched": false,
+  "delay": false,
+  "lighting": "dusk",
+  "reflection": true,
+  "enhanced": true,
+  "pressure": false,
+  "groundMode": "map",
+  "activeEngine": "cesium",
+  "adaptiveResolution": false,
+  "scaleChanges": [],
+  "peakTileBytes": {
+    "cesium": 16164360,
+    "three": 17475080,
+    "overlap": 33639440
+  },
+  "handoffs": [
+    {
+      "ms": 10,
+      "segment": 0,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 0,
+        "ms": null,
+        "preloadingMs": null,
+        "overlapping": false,
+        "cesiumBytes": 3105712,
+        "threeBytes": null
+      }
+    },
+    {
+      "ms": 3230,
+      "segment": 0,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 0,
+        "ms": null,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 4636336,
+        "threeBytes": 0
+      }
+    },
+    {
+      "ms": 3864,
+      "segment": 0,
+      "handoff": {
+        "engine": "three",
+        "transitions": 1,
+        "ms": 5,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 16164360,
+        "threeBytes": 17475080
+      }
+    },
+    {
+      "ms": 12322,
+      "segment": 3,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 2,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 16164360,
+        "threeBytes": 17475080
+      }
+    },
+    {
+      "ms": 16893,
+      "segment": 4,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 2,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": false,
+        "cesiumBytes": 16164360,
+        "threeBytes": null
+      }
+    },
+    {
+      "ms": 19980,
+      "segment": 4,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 2,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 16164360,
+        "threeBytes": 0
+      }
+    },
+    {
+      "ms": 20847,
+      "segment": 4,
+      "handoff": {
+        "engine": "three",
+        "transitions": 3,
+        "ms": 53,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 16164360,
+        "threeBytes": 17475080
+      }
+    },
+    {
+      "ms": 21297,
+      "segment": 5,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 4,
+        "ms": 5,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 16164360,
+        "threeBytes": 17475080
+      }
+    }
+  ],
+  "longFrames": [
+    {
+      "ms": 294,
+      "segment": 0,
+      "interval": 100.20000000000005
+    },
+    {
+      "ms": 3797,
+      "segment": 0,
+      "interval": 183.5
+    },
+    {
+      "ms": 20380,
+      "segment": 4,
+      "interval": 133.5
+    },
+    {
+      "ms": 21781,
+      "segment": 5,
+      "interval": 150.20000000000073
+    }
+  ],
+  "interactionToDrawMs": [],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1280,
+    900
+  ],
+  "drawingBuffer": [
+    1920,
+    1080
+  ],
+  "firstVisibleMs": 330,
+  "view": "城区鸟瞰",
+  "pose": {
+    "label": "回到鸟瞰",
+    "seconds": 25,
+    "position": [
+      -90,
+      -315,
+      210
+    ],
+    "heading": 375,
+    "pitch": -31
+  },
+  "firstDetailVisibleMs": 4237,
+  "fixedViewFrames": {
+    "frames": 0,
+    "averageFps": null,
+    "p95Ms": null,
+    "p99Ms": null,
+    "over100Ms": 0,
+    "emptyFrames": 0,
+    "medianDrawCalls": null
+  },
+  "visibleContent": [
+    "city-overview.glb",
+    "coarse.glb",
+    "city-block-0.glb",
+    "city-block-1.glb",
+    "district.glb",
+    "city-block-2.glb",
+    "city-block-3.glb",
+    "west.glb",
+    "east.glb"
+  ],
+  "transitions": [
+    {
+      "ms": 10,
+      "segment": 0,
+      "visible": [
+        "city-overview.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 1128,
+      "segment": 0,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 3613,
+      "segment": 0,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 4014,
+      "segment": 1,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 4448,
+      "segment": 1,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 6433,
+      "segment": 1,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 7250,
+      "segment": 1,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "east.glb"
+      ]
+    },
+    {
+      "ms": 8001,
+      "segment": 2,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "east.glb"
+      ]
+    },
+    {
+      "ms": 8401,
+      "segment": 2,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "east.glb"
+      ]
+    },
+    {
+      "ms": 10403,
+      "segment": 2,
+      "visible": [
+        "city-block-1.glb",
+        "district.glb",
+        "east.glb"
+      ]
+    },
+    {
+      "ms": 10737,
+      "segment": 2,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "district.glb",
+        "east.glb"
+      ]
+    },
+    {
+      "ms": 11805,
+      "segment": 2,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 12005,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 12055,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "district.glb",
+        "east.glb"
+      ]
+    },
+    {
+      "ms": 12105,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 12422,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 12472,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 12939,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 13506,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 14291,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 14724,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 14874,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 14975,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 14991,
+      "segment": 3,
+      "visible": [
+        "city-overview.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 16009,
+      "segment": 4,
+      "visible": [
+        "city-overview.glb",
+        "coarse.glb"
+      ]
+    },
+    {
+      "ms": 17294,
+      "segment": 4,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 20380,
+      "segment": 4,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 20980,
+      "segment": 4,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 21014,
+      "segment": 5,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 21030,
+      "segment": 5,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "east.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 21581,
+      "segment": 5,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 24000,
+      "segment": 5,
+      "visible": [
+        "city-overview.glb",
+        "coarse.glb"
+      ]
+    }
+  ],
+  "drawCalls": 73,
+  "memory": {
+    "bytes": 16164360,
+    "scope": "Cesium 瓦片几何、纹理和批表估算",
+    "routePeakBytes": 17475080
+  },
+  "failures": [],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city.json",
+      "ms": 2,
+      "transferBytes": 831,
+      "decodedBytes": 5084,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-overview.glb",
+      "ms": 5,
+      "transferBytes": 479580,
+      "decodedBytes": 479280,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb",
+      "ms": 5,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/storefront-sign.png",
+      "ms": 2,
+      "transferBytes": 12777,
+      "decodedBytes": 12477,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-0.glb",
+      "ms": 6,
+      "transferBytes": 110180,
+      "decodedBytes": 109880,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-3.glb",
+      "ms": 7,
+      "transferBytes": 185724,
+      "decodedBytes": 185424,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-2.glb",
+      "ms": 7,
+      "transferBytes": 188748,
+      "decodedBytes": 188448,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb",
+      "ms": 7,
+      "transferBytes": 398336,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-1.glb",
+      "ms": 7,
+      "transferBytes": 106540,
+      "decodedBytes": 106240,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city.json",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 5084,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-overview.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 479280,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-0.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 109880,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 106240,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb",
+      "ms": 16,
+      "transferBytes": 1433424,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb",
+      "ms": 12,
+      "transferBytes": 480212,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-2.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 188448,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-3.glb",
+      "ms": 8,
+      "transferBytes": 300,
+      "decodedBytes": 185424,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city.json",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 5084,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-overview.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 479280,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-0.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 109880,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-1.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 106240,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb",
+      "ms": 10,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-2.glb",
+      "ms": 8,
+      "transferBytes": 300,
+      "decodedBytes": 188448,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb",
+      "ms": 10,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-3.glb",
+      "ms": 12,
+      "transferBytes": 300,
+      "decodedBytes": 185424,
+      "duringRoute": true
+    }
+  ],
+  "transferBytes": 3831452,
+  "segments": [
+    {
+      "name": "下探至雨后街角",
+      "frames": 179,
+      "averageFps": 45.27,
+      "p95Ms": 33.5,
+      "p99Ms": 100.2,
+      "over100Ms": 2,
+      "emptyFrames": 0,
+      "medianDrawCalls": 182
+    },
+    {
+      "name": "沿街跨界",
+      "frames": 239,
+      "averageFps": 59.44,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 114
+    },
+    {
+      "name": "掉头 180°",
+      "frames": 240,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 50
+    },
+    {
+      "name": "拉远至鸟瞰",
+      "frames": 200,
+      "averageFps": 49.95,
+      "p95Ms": 33.4,
+      "p99Ms": 33.5,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 83
+    },
+    {
+      "name": "返回雨后街角",
+      "frames": 240,
+      "averageFps": 47.95,
+      "p95Ms": 33.4,
+      "p99Ms": 50,
+      "over100Ms": 1,
+      "emptyFrames": 0,
+      "medianDrawCalls": 183
+    },
+    {
+      "name": "回到鸟瞰",
+      "frames": 198,
+      "averageFps": 49.45,
+      "p95Ms": 33.5,
+      "p99Ms": 50.1,
+      "over100Ms": 1,
+      "emptyFrames": 0,
+      "medianDrawCalls": 183
+    }
+  ]
+}

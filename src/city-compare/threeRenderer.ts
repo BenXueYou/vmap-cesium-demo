@@ -1,5 +1,6 @@
 import {
   Box3,
+  BasicShadowMap,
   Color,
   DirectionalLight,
   Frustum,
@@ -8,17 +9,21 @@ import {
   Matrix4,
   Mesh,
   NoToneMapping,
+  type Object3D,
   PerspectiveCamera,
-  PlaneGeometry,
   Scene,
+  SpotLight,
   SRGBColorSpace,
   Texture,
   Vector3,
   WebGLRenderer,
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { Reflector } from 'three/addons/objects/Reflector.js'
-import { asset, type CityRenderer, type Settings } from './renderer'
+import { TilesRenderer } from '3d-tiles-renderer'
+import type { Tile } from '3d-tiles-renderer/core'
+import { createPuddleReflection } from './puddleReflection'
+import { asset, streetLighting, tourTiles, type CityRenderer, type Settings } from './renderer'
+import { hasStreetDetail } from './tileNavigation'
 import {
   direction,
   far,
@@ -57,34 +62,80 @@ function freeMeshes(group: Group) {
 }
 
 export async function createRenderer(host: HTMLElement, settings: Settings, signal: AbortSignal): Promise<CityRenderer> {
-  const renderer = new WebGLRenderer({ antialias: false, alpha: false })
+  const renderer = new WebGLRenderer({ antialias: false, alpha: false, preserveDrawingBuffer: settings.recording })
   renderer.setPixelRatio(1)
   renderer.outputColorSpace = SRGBColorSpace
   renderer.toneMapping = NoToneMapping
   renderer.info.autoReset = false
+  renderer.shadowMap.type = BasicShadowMap
   const scene = new Scene()
-  scene.background = new Color('#b0c4c8')
-  scene.add(new HemisphereLight('#e8f2ff', '#948072', 1.22))
-  const sun = new DirectionalLight('#ffffff', 2.0)
+  const background = new Color()
+  scene.background = background
+  const ambient = new HemisphereLight('#e8f2ff', '#948072', 1.22)
+  scene.add(ambient)
+  const sun = new DirectionalLight()
   sun.position.copy(vector([-4, -8, 12]))
+  sun.position.multiplyScalar(5)
+  sun.target.position.copy(vector([-8, -3, 0]))
+  Object.assign(sun.shadow.camera, { left: -28, right: 28, top: 24, bottom: -24, far: 125 })
+  sun.shadow.mapSize.set(1024, 1024)
+  sun.shadow.bias = -0.0003
+  sun.shadow.normalBias = 0.025
   scene.add(sun)
+  scene.add(sun.target)
+  const storefrontWash = new SpotLight('#ffc187', 0, 9, 0.78, 0.62)
+  storefrontWash.position.copy(vector([-8.28, -0.28, 3.45]))
+  storefrontWash.target.position.copy(vector([-9.80, -2.82, 0]))
+  if (settings.example !== 'model') scene.add(storefrontWash, storefrontWash.target)
   const camera = new PerspectiveCamera(verticalFov, 1, near, far)
   const loader = new GLTFLoader()
   const frustum = new Frustum()
   const viewProjection = new Matrix4()
   const activeChunks = new Set<Chunk>()
   const failures = new Set<string>()
+  const visibleTiles = new Map<Tile, string>()
+  const tiles = settings.example === 'tour' ? new TilesRenderer(tourTiles(settings)) : undefined
+  function enableShadows(object: Object3D) {
+    object.traverse(child => {
+      if (child instanceof Mesh) {
+        child.castShadow = true
+        child.receiveShadow = true
+      }
+    })
+  }
+  if (tiles) {
+    const ecefToScene = new Matrix4().set(
+      0, 1, 0, 0,
+      1, 0, 0, -6378137,
+      0, 0, -1, 0,
+      0, 0, 0, 1,
+    )
+    tiles.group.matrix.copy(ecefToScene)
+    tiles.group.matrixAutoUpdate = false
+    scene.add(tiles.group)
+    tiles.setCamera(camera)
+    tiles.errorTarget = 16
+    tiles.lruCache.minBytesSize = 24 * 1024 * 1024
+    tiles.lruCache.maxBytesSize = 48 * 1024 * 1024
+    tiles.addEventListener('load-error', ({ url }) => failures.add(String(url)))
+    tiles.addEventListener('load-model', ({ scene: model }) => enableShadows(model))
+    tiles.addEventListener('tile-visibility-change', ({ tile, visible }) => {
+      if (!visible) { visibleTiles.delete(tile); return }
+      const uri = tile.content?.uri
+      if (uri) visibleTiles.set(tile, new URL(uri, location.href).pathname.split('/').at(-1) ?? uri)
+    })
+  }
   const canvas = renderer.domElement
   host.append(canvas)
   let disposed = false
-  let fineRequest: AbortController | undefined
-  let fallback: Chunk | undefined
-  let fine: Chunk[] | undefined
-  let nextAttempt = 0
-  let farSince: number | undefined
-  let mirror: Reflector | undefined
+  let mirror: ReturnType<typeof createPuddleReflection> | undefined
+  let reflectionEnabled = false
+  let evening = false
+  let enhanced = false
+  let scale = 1
 
   function attach(chunk: Chunk) {
+    enableShadows(chunk.object)
     activeChunks.add(chunk)
     scene.add(chunk.object)
   }
@@ -134,7 +185,8 @@ export async function createRenderer(host: HTMLElement, settings: Settings, sign
   function dispose() {
     if (disposed) return
     disposed = true
-    fineRequest?.abort()
+    tiles?.dispose()
+    sun.shadow.dispose()
     activeChunks.forEach(evict)
     if (mirror) {
       mirror.geometry.dispose()
@@ -147,15 +199,11 @@ export async function createRenderer(host: HTMLElement, settings: Settings, sign
   }
   signal.addEventListener('abort', dispose, { once: true })
   try {
-    if (settings.example === 'tour') {
-      const chunks = await load(['coarse.glb', 'district.glb'], signal)
-      fallback = chunks[0]
-      chunks.forEach(attach)
-    } else if (settings.example === 'model') {
+    if (settings.example === 'model') {
       const ending = settings.unbatched ? '-unbatched.glb' : '.glb'
       const chunks = await load([`west${ending}`, `east${ending}`], signal)
       chunks.forEach(attach)
-    } else {
+    } else if (!tiles) {
       const chunks = await load(['corner.glb'], signal)
       chunks.forEach(attach)
     }
@@ -164,51 +212,11 @@ export async function createRenderer(host: HTMLElement, settings: Settings, sign
     throw error
   }
 
-  function updateStreet() {
-    if (!fallback) return
-    const distance = fallback.bounds.distanceToPoint(camera.position)
-    const now = performance.now()
-    if (distance < 43 && !fine && !fineRequest && now >= nextAttempt) {
-      const request = new AbortController()
-      fineRequest = request
-      void load(['west.glb', 'east.glb'], request.signal, settings.delay)
-        .then(chunks => {
-          if (disposed || request.signal.aborted) {
-            chunks.forEach(chunk => freeMeshes(chunk.object))
-            return
-          }
-          fine = chunks
-          chunks.forEach(attach)
-        })
-        .catch(() => {
-          nextAttempt = performance.now() + 2500
-        })
-        .finally(() => {
-          fineRequest = undefined
-        })
-    }
-    if (distance > 58) {
-      farSince ??= now
-      if (now - farSince > 4000) {
-        fineRequest?.abort()
-        fine?.forEach(evict)
-        fine = undefined
-      }
-    } else {
-      farSince = undefined
-    }
-    const fineVisible = !!fine && distance <= 58
-    fallback.object.visible = !fineVisible
-    fine?.forEach(chunk => {
-      chunk.object.visible = fineVisible
-    })
-  }
-
   return {
     canvas,
     draw(pose) {
-      const width = Math.max(1, host.clientWidth)
-      const height = Math.max(1, host.clientHeight)
+      const width = Math.max(1, Math.round((settings.hd ? 1920 : host.clientWidth) * scale))
+      const height = Math.max(1, Math.round((settings.hd ? 1080 : host.clientHeight) * scale))
       if (canvas.width !== width || canvas.height !== height) {
         renderer.setSize(width, height, false)
         camera.aspect = width / height
@@ -217,34 +225,49 @@ export async function createRenderer(host: HTMLElement, settings: Settings, sign
       camera.position.copy(vector(pose.position))
       camera.lookAt(camera.position.clone().add(vector(direction(pose))))
       camera.updateMatrixWorld()
-      updateStreet()
+      if (tiles) {
+        tiles.setResolutionFromRenderer(camera, renderer)
+        tiles.update()
+      }
+      const tileNames = [...new Set(visibleTiles.values())]
+      const storefrontVisible = !tiles || hasStreetDetail(tileNames)
+      if (mirror) mirror.visible = reflectionEnabled && storefrontVisible
+      storefrontWash.intensity = evening && storefrontVisible && (enhanced || !tiles) ? 54 : 0
+      sun.castShadow = enhanced && storefrontVisible && pose.position[2] < 34
       frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
       renderer.info.reset()
       renderer.render(scene, camera)
       return {
-        content: [...activeChunks].filter(chunk =>
+        content: tiles ? tileNames : [...activeChunks].filter(chunk =>
           chunk.object.visible && frustum.intersectsBox(chunk.bounds)).map(chunk =>
           chunk.name),
         failures: [...failures],
         drawCalls: renderer.info.render.calls,
-        memory: null,
+        memory: tiles && 'cachedBytes' in tiles.lruCache && typeof tiles.lruCache.cachedBytes === 'number'
+          ? { bytes: tiles.lruCache.cachedBytes, scope: '3DTilesRendererJS 瓦片缓存估算' } : null,
       }
+    },
+    dusk(active) {
+      const light = active ? streetLighting.dusk : streetLighting.daylight
+      background.set(light.background)
+      sun.color.set(light.sun)
+      sun.intensity = light.intensity
+      ambient.intensity = active ? 0.64 : 1.22
+      evening = active
     },
     reflection(active) {
+      reflectionEnabled = active
       if (!active && !mirror) return
       if (!mirror) {
-        mirror = new Reflector(new PlaneGeometry(1.61, 0.59), {
-          color: '#718f8e',
-          textureWidth: 512,
-          textureHeight: 256,
-          multisample: 0,
-        })
-        mirror.rotation.x = -Math.PI / 2
-        mirror.position.copy(vector([-9.23, -2.65, 0.17]))
+        mirror = createPuddleReflection()
         scene.add(mirror)
       }
-      mirror.visible = active
     },
+    enhance(active) {
+      enhanced = active
+      renderer.shadowMap.enabled = active
+    },
+    scale(value) { scale = value },
     dispose,
   }
 }

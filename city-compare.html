@@ -13,9 +13,10 @@
           <h1>港湾街</h1>
         </div>
         <fieldset class="engine-selector">
-          <legend>渲染引擎</legend>
+          <legend>渲染方案</legend>
           <label><input type="radio" name="engine" value="cesium" checked /> Cesium</label>
           <label><input type="radio" name="engine" value="three" /> Three.js</label>
+          <label><input type="radio" name="engine" value="hybrid" /> Cesium + Three.js</label>
         </fieldset>
       </header>
       <div class="study-layout">
@@ -24,23 +25,40 @@
             <button type="button" data-example="material" aria-pressed="true">街角材质</button>
             <button type="button" data-example="model" aria-pressed="false">双街段模型</button>
             <button type="button" data-example="tour" aria-pressed="false">城市漫游</button>
+            <button type="button" id="open-dock">雨夜码头 · 六种材质</button>
           </nav>
           <div class="study-controls">
-            <p id="description">观察砖墙、混凝土、玻璃和金属店招。</p>
+            <p id="description">沿港湾咖啡店的门面观察橱窗、铺装和雨后积水。</p>
             <label class="view-label" for="view">观察机位</label>
             <select id="view"></select>
-            <div id="material-controls">
+            <div id="lighting-controls">
+              <label class="option"><input type="checkbox" id="dusk" /> 傍晚光照</label>
               <label class="option"><input type="checkbox" id="reflection" /> 水洼反射</label>
-              <p id="reflection-note">平面反射可在 Three.js 中开启。</p>
+              <p id="reflection-note">在城市漫游中查看水洼反射。</p>
             </div>
             <div id="model-controls" hidden>
               <label class="option"><input type="checkbox" id="unbatched" /> 逐个绘制重复构件</label>
             </div>
             <div id="tour-controls" hidden>
+              <label class="option"><input type="checkbox" id="enhanced" /> 增强光影</label>
+              <label class="option"><input type="checkbox" id="pressure" /> 多街区压力路线</label>
+              <label class="option"><input type="checkbox" id="hd" /> 1080p 采样</label>
+              <label class="option"><input type="checkbox" id="adaptive" /> 自适应分辨率</label>
               <label class="option"><input type="checkbox" id="delay" /> 精模延迟 3 秒</label>
               <button id="play" type="button" class="primary">回放路线</button>
-              <button id="manual" type="button" aria-pressed="false">自由漫游</button>
-              <p id="manual-help" hidden>拖动画面或按 I、J、K、L 转向。方向键移动，Page Up / Page Down 调节高度。</p>
+              <button id="manual" type="button" aria-pressed="false">步行</button>
+              <p id="manual-help">左键拖动地图，右键或 Shift 拖动转向和俯仰，滚轮拉近拉远。进入步行后，用方向键或 WASD 移动，拖动环顾。</p>
+              <fieldset id="camera-controls" class="camera-controls" disabled>
+                <legend>相机移动</legend>
+                <button type="button" data-camera="left">← 左移</button>
+                <button type="button" data-camera="right">右移 →</button>
+                <button type="button" data-camera="up">↑ 升高</button>
+                <button type="button" data-camera="down">↓ 降低</button>
+                <button type="button" data-camera="near">＋ 拉近</button>
+                <button type="button" data-camera="far">− 拉远</button>
+                <button type="button" data-camera="walk">前进</button>
+                <button type="button" data-camera="back">后退</button>
+              </fieldset>
             </div>
             <button id="retry" type="button" class="primary" hidden>重新加载场景</button>
           </div>
@@ -72,6 +90,22 @@
         </div>
       </details>
     </main>
+    <section class="dock-scene" id="dock-scene" aria-label="雨夜码头" tabindex="-1" hidden>
+      <button type="button" class="dock-back" id="close-dock">返回港湾街</button>
+      <div id="dock-content"></div>
+    </section>
+    <template id="dock-interface">
+      <div id="load" role="status">
+        <b>雨夜码头</b>
+        <div><u id="lbar"></u></div>
+        <span id="ltxt">正在生成程序化贴图…</span>
+      </div>
+      <div id="hint">
+        拖动旋转 · 滚轮缩放 · 右键平移<br />数字键 0–6 切换 · 空格暂停转动<br />WASD / 方向键移动
+      </div>
+      <div id="cap"><h2 id="cname"></h2><p id="cdesc"></p></div>
+      <nav id="bar" aria-label="材质机位"></nav>
+    </template>
     <script type="module" src="/src/city-compare/main.ts"></script>
   </body>
 </html>

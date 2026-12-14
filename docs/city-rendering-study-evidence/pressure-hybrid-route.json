@@ -1,0 +1,4063 @@
+{
+  "assetVersion": "harbor-street-3",
+  "engine": "hybrid",
+  "example": "tour",
+  "unbatched": false,
+  "delay": false,
+  "lighting": "dusk",
+  "reflection": false,
+  "enhanced": false,
+  "pressure": true,
+  "groundMode": "map",
+  "activeEngine": "three",
+  "adaptiveResolution": false,
+  "scaleChanges": [],
+  "peakTileBytes": {
+    "cesium": 25135784,
+    "three": 40395080,
+    "overlap": 65430256
+  },
+  "handoffs": [
+    {
+      "ms": 8,
+      "segment": 0,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 0,
+        "ms": null,
+        "preloadingMs": null,
+        "overlapping": false,
+        "cesiumBytes": 10145232,
+        "threeBytes": null
+      }
+    },
+    {
+      "ms": 3211,
+      "segment": 0,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 0,
+        "ms": null,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 13428720,
+        "threeBytes": 0
+      }
+    },
+    {
+      "ms": 3861,
+      "segment": 0,
+      "handoff": {
+        "engine": "three",
+        "transitions": 1,
+        "ms": 72,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 24956744,
+        "threeBytes": 40395080
+      }
+    },
+    {
+      "ms": 12336,
+      "segment": 3,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 2,
+        "ms": 4,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 24956744,
+        "threeBytes": 27454480
+      }
+    },
+    {
+      "ms": 16891,
+      "segment": 4,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 2,
+        "ms": 4,
+        "preloadingMs": null,
+        "overlapping": false,
+        "cesiumBytes": 24420288,
+        "threeBytes": null
+      }
+    },
+    {
+      "ms": 23497,
+      "segment": 5,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 2,
+        "ms": 4,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 25005168,
+        "threeBytes": 0
+      }
+    },
+    {
+      "ms": 25666,
+      "segment": 5,
+      "handoff": {
+        "engine": "three",
+        "transitions": 3,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 25083512,
+        "threeBytes": 36251624
+      }
+    },
+    {
+      "ms": 26283,
+      "segment": 6,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 4,
+        "ms": 4,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 25083512,
+        "threeBytes": 26369424
+      }
+    },
+    {
+      "ms": 30621,
+      "segment": 6,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 4,
+        "ms": 4,
+        "preloadingMs": null,
+        "overlapping": false,
+        "cesiumBytes": 17023552,
+        "threeBytes": null
+      }
+    },
+    {
+      "ms": 34508,
+      "segment": 7,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 4,
+        "ms": 4,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 17023552,
+        "threeBytes": 0
+      }
+    },
+    {
+      "ms": 36677,
+      "segment": 7,
+      "handoff": {
+        "engine": "three",
+        "transitions": 5,
+        "ms": 2,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 25031816,
+        "threeBytes": 25509368
+      }
+    },
+    {
+      "ms": 37177,
+      "segment": 8,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 6,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 25031816,
+        "threeBytes": 25509368
+      }
+    },
+    {
+      "ms": 41482,
+      "segment": 8,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 6,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": false,
+        "cesiumBytes": 17781088,
+        "threeBytes": null
+      }
+    },
+    {
+      "ms": 45502,
+      "segment": 9,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 6,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 20844848,
+        "threeBytes": 0
+      }
+    },
+    {
+      "ms": 47671,
+      "segment": 9,
+      "handoff": {
+        "engine": "three",
+        "transitions": 7,
+        "ms": 2,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 25031816,
+        "threeBytes": 25896056
+      }
+    },
+    {
+      "ms": 48505,
+      "segment": 10,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 8,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 25031816,
+        "threeBytes": 25896056
+      }
+    },
+    {
+      "ms": 53911,
+      "segment": 11,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 8,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": false,
+        "cesiumBytes": 25031816,
+        "threeBytes": null
+      }
+    },
+    {
+      "ms": 56129,
+      "segment": 12,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 8,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 19199024,
+        "threeBytes": 0
+      }
+    },
+    {
+      "ms": 57814,
+      "segment": 12,
+      "handoff": {
+        "engine": "three",
+        "transitions": 9,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 25031816,
+        "threeBytes": 25509368
+      }
+    },
+    {
+      "ms": 58515,
+      "segment": 13,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 10,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 25031816,
+        "threeBytes": 25509368
+      }
+    },
+    {
+      "ms": 63904,
+      "segment": 14,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 10,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": false,
+        "cesiumBytes": 23818280,
+        "threeBytes": null
+      }
+    },
+    {
+      "ms": 68124,
+      "segment": 15,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 10,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 19655024,
+        "threeBytes": 0
+      }
+    },
+    {
+      "ms": 69810,
+      "segment": 15,
+      "handoff": {
+        "engine": "three",
+        "transitions": 11,
+        "ms": 4,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 24585560,
+        "threeBytes": 36251624
+      }
+    },
+    {
+      "ms": 70510,
+      "segment": 16,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 12,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 24585560,
+        "threeBytes": 36251624
+      }
+    },
+    {
+      "ms": 75899,
+      "segment": 17,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 12,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": false,
+        "cesiumBytes": 25059800,
+        "threeBytes": null
+      }
+    },
+    {
+      "ms": 81871,
+      "segment": 18,
+      "handoff": {
+        "engine": "cesium",
+        "transitions": 12,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 21053120,
+        "threeBytes": 0
+      }
+    },
+    {
+      "ms": 84674,
+      "segment": 18,
+      "handoff": {
+        "engine": "three",
+        "transitions": 13,
+        "ms": 3,
+        "preloadingMs": null,
+        "overlapping": true,
+        "cesiumBytes": 25035176,
+        "threeBytes": 40395080
+      }
+    }
+  ],
+  "longFrames": [
+    {
+      "ms": 3811,
+      "segment": 0,
+      "interval": 183.40000000000055
+    }
+  ],
+  "interactionToDrawMs": [],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1280,
+    900
+  ],
+  "drawingBuffer": [
+    1920,
+    1080
+  ],
+  "firstVisibleMs": 862,
+  "view": "城区鸟瞰",
+  "pose": {
+    "label": "回到港湾咖啡",
+    "seconds": 85,
+    "position": [
+      -10,
+      -6.7,
+      1.7
+    ],
+    "heading": 370,
+    "pitch": -13
+  },
+  "firstDetailVisibleMs": 4835,
+  "fixedViewFrames": {
+    "frames": 0,
+    "averageFps": null,
+    "p95Ms": null,
+    "p99Ms": null,
+    "over100Ms": 0,
+    "emptyFrames": 0,
+    "medianDrawCalls": null
+  },
+  "visibleContent": [
+    "city-overview.glb",
+    "coarse.glb",
+    "pressure-overview-2.glb",
+    "pressure-overview-1.glb",
+    "city-block-0.glb",
+    "city-block-1.glb",
+    "district.glb",
+    "city-block-2.glb",
+    "city-block-3.glb",
+    "west.glb",
+    "east.glb",
+    "pressure-block-2-0.glb",
+    "pressure-block-2-2.glb",
+    "pressure-block-2-3.glb",
+    "pressure-block-2-1.glb",
+    "pressure-block-1-0.glb",
+    "pressure-block-1-1.glb",
+    "pressure-block-1-2.glb",
+    "pressure-block-1-3.glb"
+  ],
+  "transitions": [
+    {
+      "ms": 8,
+      "segment": 0,
+      "visible": [
+        "city-overview.glb",
+        "coarse.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 1108,
+      "segment": 0,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 3628,
+      "segment": 0,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 3978,
+      "segment": 0,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 4011,
+      "segment": 1,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 4445,
+      "segment": 1,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 6447,
+      "segment": 1,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 7248,
+      "segment": 1,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 8015,
+      "segment": 2,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 8399,
+      "segment": 2,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 10418,
+      "segment": 2,
+      "visible": [
+        "city-block-1.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 10735,
+      "segment": 2,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 11819,
+      "segment": 2,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 12003,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 12053,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 12119,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 12336,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "district.glb"
+      ]
+    },
+    {
+      "ms": 12403,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 12420,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 12470,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 12920,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 13504,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 14288,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 14705,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 14889,
+      "segment": 3,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 14989,
+      "segment": 3,
+      "visible": [
+        "city-overview.glb",
+        "coarse.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 16007,
+      "segment": 4,
+      "visible": [
+        "city-overview.glb",
+        "coarse.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 17875,
+      "segment": 4,
+      "visible": [
+        "city-overview.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 18576,
+      "segment": 4,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 19193,
+      "segment": 4,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 19627,
+      "segment": 4,
+      "visible": [
+        "city-overview.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 20711,
+      "segment": 4,
+      "visible": [
+        "city-overview.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 20811,
+      "segment": 4,
+      "visible": [
+        "city-overview.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 20928,
+      "segment": 4,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 20995,
+      "segment": 4,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 22013,
+      "segment": 5,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 24448,
+      "segment": 5,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 25950,
+      "segment": 5,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 26016,
+      "segment": 6,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 26066,
+      "segment": 6,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 26083,
+      "segment": 6,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 26150,
+      "segment": 6,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 27501,
+      "segment": 6,
+      "visible": [
+        "coarse.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 29420,
+      "segment": 6,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 29987,
+      "segment": 6,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-block-2-2.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 30170,
+      "segment": 6,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 33007,
+      "segment": 7,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 35459,
+      "segment": 7,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 36944,
+      "segment": 7,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 37011,
+      "segment": 8,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 37094,
+      "segment": 8,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 37244,
+      "segment": 8,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 39279,
+      "segment": 8,
+      "visible": [
+        "coarse.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 39930,
+      "segment": 8,
+      "visible": [
+        "coarse.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 40147,
+      "segment": 8,
+      "visible": [
+        "coarse.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 40931,
+      "segment": 8,
+      "visible": [
+        "coarse.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 41315,
+      "segment": 8,
+      "visible": [
+        "pressure-block-2-1.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 41982,
+      "segment": 8,
+      "visible": [
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 42132,
+      "segment": 8,
+      "visible": [
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb"
+      ]
+    },
+    {
+      "ms": 42166,
+      "segment": 8,
+      "visible": [
+        "district.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb"
+      ]
+    },
+    {
+      "ms": 42649,
+      "segment": 8,
+      "visible": [
+        "district.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 43283,
+      "segment": 8,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 43350,
+      "segment": 8,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 44001,
+      "segment": 9,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 46453,
+      "segment": 9,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 47955,
+      "segment": 9,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 48005,
+      "segment": 10,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 48055,
+      "segment": 10,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 49089,
+      "segment": 10,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 51008,
+      "segment": 11,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 51441,
+      "segment": 11,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 51542,
+      "segment": 11,
+      "visible": [
+        "district.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 52175,
+      "segment": 11,
+      "visible": [
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 52242,
+      "segment": 11,
+      "visible": [
+        "pressure-block-2-1.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 52826,
+      "segment": 11,
+      "visible": [
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 53310,
+      "segment": 11,
+      "visible": [
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 53393,
+      "segment": 11,
+      "visible": [
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 54378,
+      "segment": 11,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 54428,
+      "segment": 11,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 55012,
+      "segment": 12,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 56997,
+      "segment": 12,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 57964,
+      "segment": 12,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 58015,
+      "segment": 13,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 58048,
+      "segment": 13,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 59099,
+      "segment": 13,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 61001,
+      "segment": 14,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 63170,
+      "segment": 14,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 63453,
+      "segment": 14,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-1-0.glb",
+        "pressure-block-1-1.glb",
+        "pressure-block-1-2.glb",
+        "pressure-block-1-3.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 63770,
+      "segment": 14,
+      "visible": [
+        "coarse.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 65222,
+      "segment": 14,
+      "visible": [
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 65522,
+      "segment": 14,
+      "visible": [
+        "district.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 66173,
+      "segment": 14,
+      "visible": [
+        "district.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 66440,
+      "segment": 14,
+      "visible": [
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 66707,
+      "segment": 14,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 67007,
+      "segment": 15,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 68992,
+      "segment": 15,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 69960,
+      "segment": 15,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 70010,
+      "segment": 16,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 70060,
+      "segment": 16,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 71094,
+      "segment": 16,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 73013,
+      "segment": 17,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-1.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 74014,
+      "segment": 17,
+      "visible": [
+        "coarse.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 74231,
+      "segment": 17,
+      "visible": [
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 74397,
+      "segment": 17,
+      "visible": [
+        "city-overview.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 75915,
+      "segment": 17,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 75966,
+      "segment": 17,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-3.glb",
+        "pressure-block-2-0.glb",
+        "pressure-block-2-2.glb",
+        "pressure-block-2-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 76833,
+      "segment": 17,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 77834,
+      "segment": 17,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 77968,
+      "segment": 17,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 79152,
+      "segment": 17,
+      "visible": [
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 79236,
+      "segment": 17,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 80003,
+      "segment": 18,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb"
+      ]
+    },
+    {
+      "ms": 83256,
+      "segment": 18,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-1.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    },
+    {
+      "ms": 84924,
+      "segment": 18,
+      "visible": [
+        "city-block-0.glb",
+        "city-block-2.glb",
+        "city-block-3.glb",
+        "coarse.glb",
+        "district.glb",
+        "east.glb",
+        "pressure-overview-1.glb",
+        "pressure-overview-2.glb",
+        "west.glb"
+      ]
+    }
+  ],
+  "drawCalls": 147,
+  "memory": {
+    "bytes": 40395080,
+    "scope": "3DTilesRendererJS 瓦片缓存估算",
+    "routePeakBytes": 40395080
+  },
+  "failures": [],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure.json",
+      "ms": 10,
+      "transferBytes": 3051,
+      "decodedBytes": 150314,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-overview.glb",
+      "ms": 31,
+      "transferBytes": 479580,
+      "decodedBytes": 479280,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb",
+      "ms": 16,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 16,
+      "transferBytes": 437640,
+      "decodedBytes": 437340,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 16,
+      "transferBytes": 461368,
+      "decodedBytes": 461068,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-1",
+      "ms": 16,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 20,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 19,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-1",
+      "ms": 16,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": false
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-0.glb",
+      "ms": 11,
+      "transferBytes": 110180,
+      "decodedBytes": 109880,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-3.glb",
+      "ms": 10,
+      "transferBytes": 185724,
+      "decodedBytes": 185424,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-2.glb",
+      "ms": 10,
+      "transferBytes": 188748,
+      "decodedBytes": 188448,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb",
+      "ms": 11,
+      "transferBytes": 398336,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-1.glb",
+      "ms": 19,
+      "transferBytes": 106540,
+      "decodedBytes": 106240,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure.json",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 150314,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-overview.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 479280,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-0.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 109880,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 106240,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-2.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 188448,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb",
+      "ms": 14,
+      "transferBytes": 1433424,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb",
+      "ms": 14,
+      "transferBytes": 480212,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-3.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 185424,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-1",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-1",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=-1-2",
+      "ms": 7,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 8,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-2",
+      "ms": 9,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-2",
+      "ms": 9,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-2",
+      "ms": 9,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-1",
+      "ms": 3,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-0",
+      "ms": 3,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-0",
+      "ms": 3,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2--1",
+      "ms": 5,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1--1",
+      "ms": 5,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2--2",
+      "ms": 5,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1--2",
+      "ms": 4,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0--1",
+      "ms": 5,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0--2",
+      "ms": 5,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=-1--2",
+      "ms": 3,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=-1--1",
+      "ms": 4,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=-2--2",
+      "ms": 5,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=-2--1",
+      "ms": 5,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0--1",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=-1--1",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=-2-0",
+      "ms": 4,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=-1-0",
+      "ms": 4,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=-1-0",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=-1-1",
+      "ms": 3,
+      "transferBytes": 429100,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-1",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-1",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-1.glb",
+      "ms": 12,
+      "transferBytes": 83712,
+      "decodedBytes": 83412,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-3.glb",
+      "ms": 13,
+      "transferBytes": 165940,
+      "decodedBytes": 165640,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb?block=1-0",
+      "ms": 13,
+      "transferBytes": 398336,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-2.glb",
+      "ms": 13,
+      "transferBytes": 171420,
+      "decodedBytes": 171120,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-0.glb",
+      "ms": 19,
+      "transferBytes": 87372,
+      "decodedBytes": 87072,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-0",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure.json",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 150314,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-0",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-1",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-0.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 87072,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb?block=1-0",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 83412,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-2.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 171120,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb?block=1-0",
+      "ms": 10,
+      "transferBytes": 1433424,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-3.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 165640,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb?block=1-0",
+      "ms": 8,
+      "transferBytes": 480212,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-1",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-1",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-2",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-2",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-2",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb?block=1-0",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb?block=1-0",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-2",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-0.glb",
+      "ms": 10,
+      "transferBytes": 87368,
+      "decodedBytes": 87068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-3.glb",
+      "ms": 10,
+      "transferBytes": 188752,
+      "decodedBytes": 188452,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-2.glb",
+      "ms": 10,
+      "transferBytes": 194240,
+      "decodedBytes": 193940,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb?block=1-1",
+      "ms": 10,
+      "transferBytes": 398336,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-1.glb",
+      "ms": 10,
+      "transferBytes": 83712,
+      "decodedBytes": 83412,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure.json",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 150314,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-1",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-0.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 87068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-2",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb?block=1-1",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-1.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 83412,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-2.glb",
+      "ms": 8,
+      "transferBytes": 300,
+      "decodedBytes": 193940,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb?block=1-1",
+      "ms": 14,
+      "transferBytes": 1433424,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-3.glb",
+      "ms": 9,
+      "transferBytes": 300,
+      "decodedBytes": 188452,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb?block=1-1",
+      "ms": 12,
+      "transferBytes": 480212,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-2",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-2",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb?block=1-1",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb?block=1-1",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 171120,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-3.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 165640,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 83412,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-0.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 87072,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb?block=0-1",
+      "ms": 6,
+      "transferBytes": 398336,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-2",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-1",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure.json",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 150314,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-1",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-2",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 7,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-0.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 87072,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb?block=0-1",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-1.glb",
+      "ms": 7,
+      "transferBytes": 300,
+      "decodedBytes": 83412,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-2.glb",
+      "ms": 10,
+      "transferBytes": 300,
+      "decodedBytes": 171120,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb?block=0-1",
+      "ms": 14,
+      "transferBytes": 1433424,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-3.glb",
+      "ms": 10,
+      "transferBytes": 300,
+      "decodedBytes": 165640,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb?block=0-1",
+      "ms": 12,
+      "transferBytes": 480212,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-2",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb?block=0-1",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb?block=0-1",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-1",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-2",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure.json",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 150314,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-1",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-0.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 87068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-2",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-2",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-1.glb",
+      "ms": 8,
+      "transferBytes": 300,
+      "decodedBytes": 83412,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb?block=1-1",
+      "ms": 9,
+      "transferBytes": 300,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-2.glb",
+      "ms": 9,
+      "transferBytes": 300,
+      "decodedBytes": 193940,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-1-3.glb",
+      "ms": 9,
+      "transferBytes": 300,
+      "decodedBytes": 188452,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb?block=1-1",
+      "ms": 10,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb?block=1-1",
+      "ms": 10,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb?block=1-1",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb?block=1-1",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 83412,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 171120,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-3.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 165640,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb?block=1-0",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-0.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 87072,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-0",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-1",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure.json",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 150314,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-0",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 7,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 7,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-1",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-1",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-2",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-2",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-2",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-0.glb",
+      "ms": 8,
+      "transferBytes": 300,
+      "decodedBytes": 87072,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-1.glb",
+      "ms": 8,
+      "transferBytes": 300,
+      "decodedBytes": 83412,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb?block=1-0",
+      "ms": 8,
+      "transferBytes": 300,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-2.glb",
+      "ms": 9,
+      "transferBytes": 300,
+      "decodedBytes": 171120,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-block-2-3.glb",
+      "ms": 9,
+      "transferBytes": 300,
+      "decodedBytes": 165640,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb?block=1-0",
+      "ms": 11,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb?block=1-0",
+      "ms": 11,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb?block=1-0",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb?block=1-0",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-overview.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 479280,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-2.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 188448,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-3.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 185424,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-1.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 106240,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-0.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 109880,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-1",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure.json",
+      "ms": 2,
+      "transferBytes": 300,
+      "decodedBytes": 150314,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-overview.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 479280,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-0.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 109880,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 106240,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/district.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 398036,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 188448,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/city-block-3.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 185424,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb",
+      "ms": 8,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb",
+      "ms": 7,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 6,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 7,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 7,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-1",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-1",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=-1-2",
+      "ms": 8,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-2.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 437340,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/pressure-overview-1.glb",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 461068,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=0-2",
+      "ms": 4,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=1-2",
+      "ms": 5,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/coarse.glb?block=2-2",
+      "ms": 7,
+      "transferBytes": 300,
+      "decodedBytes": 428800,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/west.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 1433124,
+      "duringRoute": true
+    },
+    {
+      "url": "http://127.0.0.1:4176/city-compare/east.glb",
+      "ms": 3,
+      "transferBytes": 300,
+      "decodedBytes": 479912,
+      "duringRoute": true
+    }
+  ],
+  "transferBytes": 22219135,
+  "segments": [
+    {
+      "name": "下探至雨后街角",
+      "frames": 218,
+      "averageFps": 54.67,
+      "p95Ms": 16.8,
+      "p99Ms": 66.8,
+      "over100Ms": 1,
+      "emptyFrames": 0,
+      "medianDrawCalls": 96
+    },
+    {
+      "name": "沿街跨界",
+      "frames": 240,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 146
+    },
+    {
+      "name": "掉头 180°",
+      "frames": 239,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 108
+    },
+    {
+      "name": "拉远至鸟瞰",
+      "frames": 240,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 70
+    },
+    {
+      "name": "东段上空",
+      "frames": 360,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 48
+    },
+    {
+      "name": "东段近景",
+      "frames": 240,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 93
+    },
+    {
+      "name": "东北段上空",
+      "frames": 419,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 62
+    },
+    {
+      "name": "东北段近景",
+      "frames": 240,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 75
+    },
+    {
+      "name": "北段上空",
+      "frames": 419,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 51
+    },
+    {
+      "name": "北段近景",
+      "frames": 240,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 81
+    },
+    {
+      "name": "北段拉远",
+      "frames": 180,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 82
+    },
+    {
+      "name": "东北段返场上空",
+      "frames": 240,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 49
+    },
+    {
+      "name": "东北段返场",
+      "frames": 179,
+      "averageFps": 59.61,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 75
+    },
+    {
+      "name": "东北段拉远",
+      "frames": 179,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 76
+    },
+    {
+      "name": "东段返场上空",
+      "frames": 360,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 55
+    },
+    {
+      "name": "东段返场",
+      "frames": 179,
+      "averageFps": 59.61,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 93
+    },
+    {
+      "name": "东段拉远",
+      "frames": 180,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 93
+    },
+    {
+      "name": "港湾咖啡上空",
+      "frames": 419,
+      "averageFps": 59.94,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 49
+    },
+    {
+      "name": "回到港湾咖啡",
+      "frames": 298,
+      "averageFps": 59.34,
+      "p95Ms": 16.8,
+      "p99Ms": 16.8,
+      "over100Ms": 0,
+      "emptyFrames": 0,
+      "medianDrawCalls": 101
+    }
+  ]
+}

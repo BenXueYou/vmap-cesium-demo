@@ -9,6 +9,7 @@ test('segment measurements retain long frames and empty rendered frames', () => 
     { interval: 121, visible: false, calls: 1 },
   ]), {
     frames: 3,
+    averageFps: 19.23,
     p95Ms: 121,
     p99Ms: 121,
     over100Ms: 1,

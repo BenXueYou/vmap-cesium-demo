@@ -1,0 +1,158 @@
+.dock-scene {
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #05070a;
+  overflow: hidden;
+  font-family:
+    -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei",
+    sans-serif;
+  color: #dfe5ea;
+  -webkit-font-smoothing: antialiased;
+}
+.dock-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.dock-scene canvas:active {
+  cursor: grabbing;
+}
+.dock-scene #dock-content {
+  position: absolute;
+  inset: 0;
+}
+.dock-scene .dock-back {
+  position: absolute;
+  z-index: 6;
+  top: 20px;
+  left: 24px;
+  margin: 0;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: #f4b56a;
+  background: rgba(12, 16, 22, 0.85);
+}
+.dock-scene #cap {
+  position: absolute;
+  left: 26px;
+  bottom: 84px;
+  pointer-events: none;
+  text-shadow: 0 1px 10px #000;
+  transition: opacity 0.4s;
+}
+.dock-scene #cap h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.dock-scene #cap p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #9aa6b2;
+  letter-spacing: 0.06em;
+  max-width: 420px;
+  line-height: 1.6;
+}
+.dock-scene #bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 12px;
+}
+.dock-scene #bar button {
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #b9c3cd;
+  background: rgba(12, 16, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.25s;
+}
+.dock-scene #bar button:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.dock-scene #bar button.on {
+  color: #1a1206;
+  background: #f4b56a;
+  border-color: #f4b56a;
+}
+.dock-scene #bar button i {
+  font-style: normal;
+  opacity: 0.5;
+  margin-right: 6px;
+  font-size: 10px;
+}
+.dock-scene #hint {
+  position: absolute;
+  right: 26px;
+  top: 24px;
+  font-size: 11px;
+  color: #6f7b88;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  text-align: right;
+  line-height: 1.7;
+}
+.dock-scene #load {
+  position: absolute;
+  inset: 0;
+  background: #05070a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: opacity 0.8s;
+  z-index: 5;
+}
+.dock-scene #load b {
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  color: #f4b56a;
+  font-weight: 600;
+}
+.dock-scene #load span {
+  font-size: 11px;
+  color: #77828e;
+  letter-spacing: 0.1em;
+}
+.dock-scene #load div {
+  width: 220px;
+  height: 1px;
+  background: #1b222b;
+}
+.dock-scene #load div u {
+  display: block;
+  height: 1px;
+  width: 0;
+  background: #f4b56a;
+  transition: width 0.2s;
+}
+@media (max-width: 700px) {
+  .dock-scene #hint {
+    display: none;
+  }
+  .dock-scene #cap {
+    bottom: 120px;
+  }
+  .dock-scene #cap h2 {
+    font-size: 20px;
+  }
+}

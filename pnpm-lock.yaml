@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      3d-tiles-renderer:
+        specifier: 0.4.18
+        version: 0.4.18(three@0.170.0)
       cesium:
         specifier: 1.134.1
         version: 1.134.1
@@ -44,6 +47,21 @@ importers:
         version: 3.0.6(typescript@5.9.2)
 
 packages:
+
+  3d-tiles-renderer@0.4.18:
+    resolution: {integrity: sha512-l2O5VtaQAvBZJDP2002iHKmDHsOpaQZnVlC61uRF+YOWsjB+CMk3gIiSiwK4ggfzKhafrUgSYzWM9J0itbPEWQ==}
+    peerDependencies:
+      '@react-three/fiber': ^8.17.9 || ^9.0.0
+      react: ^18.3.1 || ^19.0.0
+      react-dom: ^18.3.1 || ^19.0.0
+      three: '>=0.167.0'
+    peerDependenciesMeta:
+      '@react-three/fiber':
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   '@babel/helper-string-parser@7.27.1':
     resolution: {integrity: sha512-qMlSxKbpRlAridDExk92nSobyDdpPijUq2DW6oDnUqd0iOGxmQjyqhMIihI9+zv4LPyZdRje2cavWPbCbWm3eA==}
@@ -909,6 +927,10 @@ packages:
         optional: true
 
 snapshots:
+
+  3d-tiles-renderer@0.4.18(three@0.170.0):
+    dependencies:
+      three: 0.170.0
 
   '@babel/helper-string-parser@7.27.1': {}
 
